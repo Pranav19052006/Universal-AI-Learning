@@ -1,9 +1,15 @@
+
+# ==========================================
 # Dependencies
+# ==========================================
 node_modules/
 .pnp
 .pnp.js
 
-# Environment variables (never commit real secrets)
+# ==========================================
+# Environment Variables & Secrets
+# Never commit real secrets
+# ==========================================
 .env
 **/.env
 .env.*
@@ -11,7 +17,9 @@ node_modules/
 !.env.example
 !**/.env.example
 
-# Service-account JSONs, Firebase configs, keys & certificates
+# ==========================================
+# Service Accounts, Firebase & Credentials
+# ==========================================
 google-services.json
 **/google-services.json
 GoogleService-Info.plist
@@ -36,7 +44,9 @@ id_ed25519*
 .pypirc
 .netrc
 
-# Build outputs
+# ==========================================
+# Build Outputs
+# ==========================================
 dist/
 build/
 out/
@@ -49,7 +59,10 @@ android/app/build/
 ios/build/
 *.tsbuildinfo
 
-# Prisma & Database dumps / backups (keep prisma/migrations/*.sql tracked)
+# ==========================================
+# Prisma & Database Dumps / Backups
+# Keep prisma/migrations/*.sql tracked
+# ==========================================
 *.db
 *.db-journal
 *.sqlite
@@ -63,7 +76,9 @@ backups/
 dumps/
 !apps/server/prisma/migrations/**/*.sql
 
+# ==========================================
 # Logs & Debug
+# ==========================================
 logs/
 *.log
 npm-debug.log*
@@ -71,7 +86,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# ==========================================
 # Testing & Coverage
+# ==========================================
 coverage/
 playwright-report/
 blob-report/
@@ -79,17 +96,19 @@ test-results/
 playwright/.cache/
 .nyc_output/
 
-# Uploads / Temp runtime artifacts
+# ==========================================
+# Uploads & Temporary Files
+# ==========================================
 uploads/
 tmp/
 temp/
 
-# OS & Editor files
+# ==========================================
+# OS & Editor Files
+# ==========================================
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
+.vscode/
 .idea/
 *.swp
 *.swo
