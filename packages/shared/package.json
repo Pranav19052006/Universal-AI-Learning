@@ -1,0 +1,24 @@
+{
+  "name": "@universal-ai-learning/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared TypeScript contracts, brand tokens, and API types for UNIVERSAL AI LEARNING",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./src/index.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

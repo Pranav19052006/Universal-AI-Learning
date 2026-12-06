@@ -1,0 +1,24 @@
+import pino from 'pino';
+import { env } from './env';
+
+export const logger = pino({
+  level: env.logLevel,
+  redact: {
+    paths: [
+      'req.headers.authorization',
+      'req.headers.cookie',
+      '*.password',
+      '*.passwordHash',
+      '*.token',
+      '*.refreshToken',
+      '*.accessToken',
+      '*.apiKey',
+      '*.secret',
+    ],
+    censor: '[REDACTED]',
+  },
+  base: {
+    service: 'universal-ai-learning-server',
+    env: env.nodeEnv,
+  },
+});

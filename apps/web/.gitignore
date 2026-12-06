@@ -1,0 +1,10 @@
+# Web frontend environment & build artifacts
+.env
+.env.*
+!.env.example
+dist/
+build/
+.vercel/
+logs/
+*.log
+*.tsbuildinfo

@@ -1,0 +1,30 @@
+# Server environment files & secrets (never commit)
+.env
+.env.*
+!.env.example
+*service-account*.json
+*service_account*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Build, runtime uploads & local DB artifacts
+dist/
+build/
+uploads/
+logs/
+*.log
+coverage/
+*.tsbuildinfo
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.backup
+*.sql.gz
+*.sql.zip

@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "UNIVERSAL AI LEARNING",
+    "slug": "universal-ai-learning",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "universalai",
+    "userInterfaceStyle": "dark",
+    "icon": "../web/public/vidya-vigyan-logo.jpg",
+    "backgroundColor": "#00205C",
+    "splash": {
+      "image": "../web/public/vidya-vigyan-logo.jpg",
+      "backgroundColor": "#00205C",
+      "resizeMode": "contain"
+    },
+    "android": {
+      "package": "com.vidyavigyan.universalailearning",
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "../web/public/vidya-vigyan-logo.jpg",
+        "backgroundColor": "#00205C"
+      }
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "ad1d1082-572a-4a1a-a43d-a9c29e6f89ae"
+      }
+    }
+  }
+}

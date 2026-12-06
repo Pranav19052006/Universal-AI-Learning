@@ -1,0 +1,2726 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum RoleCode {
+  STUDENT
+  EDUCATOR
+  MODERATOR
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum LearnerCategory {
+  SCHOOL
+  COLLEGE
+  COMPETITIVE
+  PROFESSIONAL
+}
+
+enum ClientPlatform {
+  WEB
+  ANDROID
+}
+
+enum OtpPurpose {
+  MOBILE_VERIFY
+  PASSWORD_RESET
+}
+
+enum AuditStatus {
+  SUCCESS
+  FAILURE
+}
+
+enum ResourceType {
+  PDF
+  DOCX
+  PPTX
+  TXT
+  IMAGE
+  AUDIO
+  VIDEO
+  PERSONAL_NOTE
+  YOUTUBE_LINK
+  WEBSITE_LINK
+  BOOK_REFERENCE
+  NOTES
+  MINDMAP
+  FLASHCARD_DECK
+  CURATED
+}
+
+enum ResourceVisibility {
+  PRIVATE
+  PUBLIC_CURATED
+}
+
+enum ProcessingStatus {
+  QUEUED
+  PROCESSING
+  INDEXED
+  FAILED
+}
+
+enum ProcessingJobStatus {
+  QUEUED
+  VALIDATING
+  EXTRACTING
+  OCR_REQUIRED
+  COMPLETED
+  FAILED
+}
+
+enum ContentSourceMethod {
+  PDF_TEXT
+  DOCX_TEXT
+  PPTX_SLIDE
+  TXT
+  OCR
+  PERSONAL_NOTE
+  TRANSCRIPT
+  METADATA
+}
+
+enum ConversationKind {
+  TUTOR
+  DOCUMENT_CHAT
+}
+
+enum ExplanationLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXAM_FOCUSED
+}
+
+enum ExplanationStyle {
+  SIMPLE
+  EXAM_FOCUSED
+  PRACTICAL
+  COMPARISON
+  STEP_BY_STEP
+}
+
+enum AIMessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+enum NoteOutputFormat {
+  VERY_SHORT
+  DETAILED
+  CHAPTER_WISE
+  TOPIC_WISE
+  LAST_MINUTE_REVISION
+  IMPORTANT_DEFINITIONS
+  FORMULA_SHEET
+  KEY_CONCEPTS
+  IMPORTANT_DATES_FACTS
+  STEP_BY_STEP
+}
+
+enum FlashcardMasteryStatus {
+  NEW
+  KNOWN
+  REVISION
+}
+
+enum AIQuizQuestionType {
+  MCQ_SINGLE
+  MCQ_MULTI
+  TRUE_FALSE
+  FILL_BLANK
+  SHORT_ANSWER
+  DESCRIPTIVE
+  NUMERICAL
+  CODING
+  ASSERTION_REASON
+  MIXED
+}
+
+enum AIFeatureType {
+  TUTOR
+  NOTES
+  MIND_MAP
+  FLASHCARDS
+  QUIZ
+  DOCUMENT_CHAT
+  REVISION
+}
+
+enum AIUsageStatus {
+  SUCCESS
+  ERROR
+  UNCONFIGURED
+}
+
+enum RevisionItemType {
+  CONCEPT
+  FORMULA
+  NOTE
+  FLASHCARD
+  WEAK_TOPIC
+}
+
+enum RevisionItemStatus {
+  DUE
+  REVIEWED
+  MASTERED
+}
+
+enum StudyPlanStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+}
+
+enum QuestionType {
+  MCQ_SINGLE
+  MCQ_MULTI
+  ASSERTION_REASON
+  NUMERICAL
+  INTEGER
+  TRUE_FALSE
+  MATCH_FOLLOWING
+  FILL_BLANK
+  SHORT_ANSWER
+  LONG_ANSWER
+  DESCRIPTIVE
+  CODING
+  SUBJECTIVE
+}
+
+enum QuestionVerificationStatus {
+  VERIFIED_PYQ
+  UNVERIFIED_IMPORTED
+  AI_GENERATED
+}
+
+enum DppKind {
+  DAILY
+  CHAPTER_WISE
+  MIXED_TOPIC
+  WEAK_TOPIC
+  REVISION
+}
+
+enum MockTestKind {
+  FULL_LENGTH
+  SUBJECT_WISE
+  CHAPTER_WISE
+  SECTIONAL
+  CUSTOM
+  PYQ_PAPER
+  AI_MOCK
+}
+
+enum IncorrectSourceType {
+  MOCK_TEST
+  DPP
+  PYQ
+  AI_PRACTICE
+}
+
+enum DifficultyLevel {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum ReviewStatus {
+  DRAFT
+  APPROVED
+  ARCHIVED
+}
+
+enum PracticeSessionType {
+  DPP
+  PYQ
+  TOPIC_DRILL
+  FLASHCARD
+}
+
+enum SessionExecutionStatus {
+  IN_PROGRESS
+  COMPLETED
+  ABANDONED
+}
+
+enum TestAttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  AUTO_SUBMITTED
+  EVALUATED
+}
+
+enum NotificationCategory {
+  REMINDER
+  EXAM
+  DPP
+  AI
+  SYSTEM
+  STUDY_REMINDER
+  DAILY_TARGET
+  MISSED_TASK
+  REVISION_REMINDER
+  EXAM_COUNTDOWN
+  UPCOMING_DEADLINE
+  MOCK_RESULT
+  WEAK_TOPIC
+  MILESTONE
+  CAREER_RECOMMENDATION
+  SECURITY_ALERT
+  ANNOUNCEMENT
+}
+
+enum PreferredStudySlot {
+  MORNING
+  AFTERNOON
+  EVENING
+  NIGHT
+  FLEXIBLE
+}
+
+enum StudyPlanKind {
+  DAILY
+  WEEKLY
+  MONTHLY
+  EXAM_PREP
+  CHAPTER_SCHEDULE
+  REVISION_SCHEDULE
+  MOCK_SCHEDULE
+}
+
+enum StudyActivityType {
+  LEARN_CONCEPT
+  WATCH_LECTURE
+  READ_NOTES
+  SOLVE_PRACTICE
+  COMPLETE_DPP
+  TAKE_MOCK_TEST
+  REVISE_CHAPTER
+  REVIEW_MISTAKES
+}
+
+enum StudyTaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  MISSED
+  RESCHEDULED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum SyllabusTopicStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  NEEDS_REVISION
+}
+
+enum RevisionRating {
+  AGAIN
+  DIFFICULT
+  GOOD
+  EASY
+}
+
+enum RevisionSourceKind {
+  FLASHCARD
+  INCORRECT_QUESTION
+  BOOKMARK
+  WEAK_TOPIC
+  MANUAL
+}
+
+enum RevisionScheduleStatus {
+  DUE
+  OVERDUE
+  COMPLETED
+}
+
+enum ReminderTriggerType {
+  UPCOMING_TASK
+  MISSED_TASK
+  REVISION_DUE
+  EXAM_COUNTDOWN
+  WEEKLY_PROGRESS
+}
+
+enum DevicePlatform {
+  ANDROID
+  WEB
+}
+
+enum DeliveryChannel {
+  IN_APP
+  PUSH
+  EMAIL
+}
+
+enum DeliveryStatus {
+  PENDING
+  SENT
+  DELIVERED
+  FAILED
+  SKIPPED_PREFERENCE
+  SKIPPED_QUIET_HOURS
+  NOT_CONFIGURED
+}
+
+enum ReminderFrequency {
+  ONCE
+  DAILY
+  WEEKLY
+}
+
+enum ReminderSourceType {
+  DAILY_SCHEDULE
+  PENDING_TASK
+  MISSED_TASK
+  REVISION_DUE
+  OVERDUE_REVISION
+  EXAM_COUNTDOWN
+  WEEKLY_PROGRESS
+  CUSTOM
+}
+
+enum AnnouncementAudience {
+  ALL
+  STUDENTS
+  EDUCATORS
+  CATEGORY
+}
+
+enum AnnouncementPriority {
+  NORMAL
+  IMPORTANT
+  URGENT
+}
+
+enum SupportCategory {
+  TECHNICAL
+  LOGIN
+  INCORRECT_QUESTION
+  INCORRECT_EXPLANATION
+  AI_TUTOR
+  UPLOAD_FAILURE
+  FEATURE_REQUEST
+  GENERAL_FEEDBACK
+}
+
+enum SupportTicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_STUDENT
+  RESOLVED
+  CLOSED
+}
+
+enum AchievementConditionType {
+  STUDY_SESSIONS
+  COMPLETED_CHAPTERS
+  MOCK_TESTS
+  REVISION_SESSIONS
+  STREAK_DAYS
+  QUESTIONS_ATTEMPTED
+  TOPIC_ACCURACY_IMPROVEMENT
+  COMPLETED_ROADMAP
+  COMPLETED_CODING_PROJECT
+}
+
+// ============================================================================
+// 1. ROLES, USERS, PROFILES, SESSIONS, TOKENS, OTP & AUDIT
+// ============================================================================
+
+model Role {
+  id              String   @id @default(cuid()) @db.VarChar(36)
+  code            RoleCode @unique
+  name            String   @db.VarChar(80)
+  description     String?  @db.VarChar(255)
+  permissionsJson Json?    @map("permissions_json")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id               String        @id @default(cuid()) @db.VarChar(36)
+  email            String?       @unique @db.VarChar(255)
+  countryCode      String?       @map("country_code") @db.VarChar(8)
+  mobileNumber     String?       @unique @map("mobile_number") @db.VarChar(32)
+  passwordHash     String?       @map("password_hash") @db.VarChar(255)
+  roleId           String        @map("role_id") @db.VarChar(36)
+  status           AccountStatus @default(PENDING)
+  acceptedTermsAt  DateTime?     @map("accepted_terms_at")
+  emailVerifiedAt  DateTime?     @map("email_verified_at")
+  mobileVerifiedAt DateTime?     @map("mobile_verified_at")
+  lastLoginAt      DateTime?     @map("last_login_at")
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  deletedAt        DateTime?     @map("deleted_at")
+
+  role                Role                    @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  profile             UserProfile?
+  settings            UserSetting?
+  sessions            UserSession[]
+  verificationTokens  VerificationToken[]
+  otpRecords          OtpRecord[]
+  passwordResetTokens PasswordResetToken[]
+  auditEvents         AuditEvent[]
+  resourceFolders     ResourceFolder[]
+  learningResources   LearningResource[]
+  resourceFiles       ResourceFile[]
+  extractedContents   ExtractedContent[]
+  processingJobs      ResourceProcessingJob[]
+  resourceTags        ResourceTag[]
+  aiConversations     AIConversation[]
+  aiMessages          AIMessage[]
+  generatedNotes      GeneratedNote[]
+  mindMaps            MindMap[]
+  flashcardDecks      FlashcardDeck[]
+  flashcards          Flashcard[]
+  generatedQuizzes    GeneratedQuiz[]
+  generatedQuestions  GeneratedQuestion[]
+  documentChunks      DocumentChunk[]
+  aiUsageLogs         AIUsageLog[]
+  revisionItems       RevisionItem[]
+  learningGoals       LearningGoal[]
+  studyAvailability   StudyAvailability?
+  studyPlans          StudyPlan[]
+  studyPlanTasks      StudyPlanTask[]
+  studySessions       StudySession[]
+  syllabusProgress    SyllabusProgress[]
+  topicMasteries      TopicMastery[]
+  revisionSchedules   RevisionSchedule[]
+  revisionAttempts    RevisionAttempt[]
+  studentAnalytics    StudentAnalytics[]
+  studyReminders      StudyReminder[]
+  examMilestones      ExamMilestone[]
+  createdQuestions     Question[]              @relation("QuestionAuthor")
+  verifiedQuestions    QuestionVerification[]  @relation("QuestionVerifier")
+  dailyPracticeSets    DailyPracticeSet[]
+  mockTestsCreated     MockTest[]
+  practiceSessions     PracticeSession[]
+  testAttempts         TestAttempt[]
+  testResponses        TestResponse[]
+  testResults          TestResult[]
+  questionCollections      QuestionCollection[]
+  questionBookmarks        QuestionBookmark[]
+  incorrectQuestions       IncorrectQuestion[]
+  questionGenerationBatches QuestionGenerationBatch[]
+  notifications        Notification[]
+  notificationPref     NotificationPreference?
+  notificationDevices  NotificationDevice[]
+  notificationDeliveries NotificationDelivery[]
+  reminders            Reminder[]
+  userAchievements     UserAchievement[]
+  studentStreak        StudentStreak?
+  studentPoints        StudentPoints?
+  announcementsCreated Announcement[]          @relation("AnnouncementAuthor")
+  supportTickets       SupportTicket[]         @relation("TicketStudent")
+  assignedTickets      SupportTicket[]         @relation("TicketAssignee")
+  supportResponses     SupportResponse[]
+  adminActivityLogs    AdminActivityLog[]      @relation("AdminActor")
+  resourceSources           ResourceSource[]
+  resourceTranscripts       ResourceTranscript[]
+  externalCourses           ExternalCourse[]
+  connectedBatches          ConnectedBatch[]
+  batchSubjects             BatchSubject[]
+  batchChapters             BatchChapter[]
+  batchLectureLinks         BatchLectureLink[]
+  batchStudyProgress        BatchStudyProgress[]
+  importedLearningMaterials ImportedLearningMaterial[]
+  studyLectureCompletions   StudyLectureCompletion[]
+  studyMistakeNotes         StudyMistakeNote[]
+  studyWeeklyTestRecords    StudyWeeklyTestRecord[]
+  documentExportHistories   DocumentExportHistory[]
+  lectureStudySessions      LectureStudySession[]
+  dailyMotivationalQuotes   DailyMotivationalQuote[]
+
+  @@index([roleId])
+  @@index([status, deletedAt])
+  @@map("users")
+}
+
+model UserProfile {
+  id                      String           @id @default(cuid()) @db.VarChar(36)
+  userId                  String           @unique @map("user_id") @db.VarChar(36)
+  fullName                String           @map("full_name") @db.VarChar(120)
+  avatarUrl               String?          @map("avatar_url") @db.VarChar(500)
+  preferredLanguage       String           @default("English") @map("preferred_language") @db.VarChar(64)
+  educationLevel          String?          @map("education_level") @db.VarChar(120)
+  institution             String?          @db.VarChar(180)
+  learningInterestsJson   Json?            @map("learning_interests_json")
+  learnerCategory         LearnerCategory? @map("learner_category")
+  targetExamId            String?          @map("target_exam_id") @db.VarChar(36)
+  targetExamName          String?          @map("target_exam_name") @db.VarChar(160)
+  studyGoals              String?          @map("study_goals") @db.VarChar(500)
+  dailyStudyMinutes       Int              @default(60) @map("daily_study_minutes")
+  learningPreferencesJson Json?            @map("learning_preferences_json")
+  timezone                String           @default("Asia/Kolkata") @db.VarChar(64)
+  preferredLocale         String           @default("en-IN") @map("preferred_locale") @db.VarChar(16)
+  bio                     String?          @db.VarChar(500)
+  onboardingCompleted     Boolean          @default(false) @map("onboarding_completed")
+  createdAt               DateTime         @default(now()) @map("created_at")
+  updatedAt               DateTime         @updatedAt @map("updated_at")
+
+  user       User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetExam Exam? @relation(fields: [targetExamId], references: [id], onDelete: SetNull)
+
+  @@index([targetExamId])
+  @@map("user_profiles")
+}
+
+model UserSession {
+  id                  String         @id @default(cuid()) @db.VarChar(36)
+  userId              String         @map("user_id") @db.VarChar(36)
+  familyId            String         @map("family_id") @db.VarChar(36)
+  refreshTokenHash    String         @unique @map("refresh_token_hash") @db.VarChar(128)
+  platform            ClientPlatform @default(WEB)
+  deviceName          String?        @map("device_name") @db.VarChar(120)
+  ipAddress           String?        @map("ip_address") @db.VarChar(45)
+  userAgent           String?        @map("user_agent") @db.VarChar(255)
+  expiresAt           DateTime       @map("expires_at")
+  revokedAt           DateTime?      @map("revoked_at")
+  replacedBySessionId String?        @map("replaced_by_session_id") @db.VarChar(36)
+  createdAt           DateTime       @default(now()) @map("created_at")
+  updatedAt           DateTime       @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt, expiresAt])
+  @@index([familyId])
+  @@map("user_sessions")
+}
+
+model VerificationToken {
+  id         String    @id @default(cuid()) @db.VarChar(36)
+  userId     String    @map("user_id") @db.VarChar(36)
+  email      String    @db.VarChar(255)
+  tokenHash  String    @unique @map("token_hash") @db.VarChar(128)
+  lastSentAt DateTime  @default(now()) @map("last_sent_at")
+  expiresAt  DateTime  @map("expires_at")
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, consumedAt])
+  @@index([expiresAt])
+  @@map("verification_tokens")
+}
+
+model OtpRecord {
+  id           String     @id @default(cuid()) @db.VarChar(36)
+  userId       String     @map("user_id") @db.VarChar(36)
+  mobileNumber String     @map("mobile_number") @db.VarChar(32)
+  purpose      OtpPurpose @default(MOBILE_VERIFY)
+  codeHash     String     @map("code_hash") @db.VarChar(128)
+  attempts     Int        @default(0)
+  maxAttempts  Int        @default(5) @map("max_attempts")
+  lastSentAt   DateTime   @default(now()) @map("last_sent_at")
+  expiresAt    DateTime   @map("expires_at")
+  consumedAt   DateTime?  @map("consumed_at")
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, consumedAt])
+  @@index([mobileNumber, purpose])
+  @@index([expiresAt])
+  @@map("otp_records")
+}
+
+model PasswordResetToken {
+  id         String    @id @default(cuid()) @db.VarChar(36)
+  userId     String    @map("user_id") @db.VarChar(36)
+  tokenHash  String    @unique @map("token_hash") @db.VarChar(128)
+  expiresAt  DateTime  @map("expires_at")
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, consumedAt])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+model AuditEvent {
+  id           String      @id @default(cuid()) @db.VarChar(36)
+  userId       String?     @map("user_id") @db.VarChar(36)
+  action       String      @db.VarChar(80)
+  resourceType String      @map("resource_type") @db.VarChar(64)
+  resourceId   String?     @map("resource_id") @db.VarChar(64)
+  status       AuditStatus @default(SUCCESS)
+  ipAddress    String?     @map("ip_address") @db.VarChar(45)
+  userAgent    String?     @map("user_agent") @db.VarChar(255)
+  metadataJson Json?       @map("metadata_json")
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@map("audit_events")
+}
+
+model UserSetting {
+  id                 String   @id @default(cuid()) @db.VarChar(36)
+  userId             String   @unique @map("user_id") @db.VarChar(36)
+  reducedMotion      Boolean  @default(false) @map("reduced_motion")
+  themePreference    String   @default("royal_navy") @map("theme_preference") @db.VarChar(32)
+  emailNotifications Boolean  @default(true) @map("email_notifications")
+  pushNotifications  Boolean  @default(true) @map("push_notifications")
+  studyReminders     Boolean  @default(true) @map("study_reminders")
+  quietHoursStart    String?  @map("quiet_hours_start") @db.VarChar(5)
+  quietHoursEnd      String?  @map("quiet_hours_end") @db.VarChar(5)
+  activeAiProvider   String   @default("gemini") @map("active_ai_provider") @db.VarChar(24)
+  activeAiModel      String?  @map("active_ai_model") @db.VarChar(80)
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+// ============================================================================
+// 2. CONFIGURABLE EXAMS, SUBJECTS, SYLLABUSES, CHAPTERS & TOPICS
+// ============================================================================
+
+model Exam {
+  id              String          @id @default(cuid()) @db.VarChar(36)
+  code            String          @unique @db.VarChar(64)
+  name            String          @db.VarChar(160)
+  category        LearnerCategory
+  conductingBody  String?         @map("conducting_body") @db.VarChar(160)
+  durationMinutes Int             @default(180) @map("duration_minutes")
+  totalMarks      Decimal         @default(100.00) @map("total_marks") @db.Decimal(8, 2)
+  positiveMarks   Decimal         @default(4.00) @map("positive_marks") @db.Decimal(6, 2)
+  negativeMarks   Decimal         @default(1.00) @map("negative_marks") @db.Decimal(6, 2)
+  isActive        Boolean         @default(true) @map("is_active")
+  configJson      Json?           @map("config_json")
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  targetProfiles    UserProfile[]
+  subjects          Subject[]
+  syllabuses        Syllabus[]
+  learningResources LearningResource[]
+  aiConversations   AIConversation[]
+  generatedNotes    GeneratedNote[]
+  mindMaps          MindMap[]
+  flashcardDecks    FlashcardDeck[]
+  generatedQuizzes  GeneratedQuiz[]
+  studyPlans        StudyPlan[]
+  learningGoals     LearningGoal[]
+  examSubjects      ExamSubject[]
+  examSections      ExamSection[]
+  questions         Question[]
+  dailyPracticeSets DailyPracticeSet[]
+  mockTests         MockTest[]
+  testAttempts      TestAttempt[]
+
+  @@index([category, isActive])
+  @@map("exams")
+}
+
+model Subject {
+  id          String   @id @default(cuid()) @db.VarChar(36)
+  examId      String?  @map("exam_id") @db.VarChar(36)
+  code        String   @unique @db.VarChar(64)
+  name        String   @db.VarChar(120)
+  description String?  @db.VarChar(255)
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  exam              Exam?              @relation(fields: [examId], references: [id], onDelete: SetNull)
+  syllabuses        Syllabus[]
+  examSubjects      ExamSubject[]
+  examSections      ExamSection[]
+  mockTestSections  MockTestSection[]
+  questions         Question[]
+  learningResources LearningResource[]
+  aiConversations   AIConversation[]
+  generatedNotes    GeneratedNote[]
+  mindMaps          MindMap[]
+  flashcardDecks    FlashcardDeck[]
+  generatedQuizzes  GeneratedQuiz[]
+  revisionItems     RevisionItem[]
+
+  @@index([examId, sortOrder])
+  @@map("subjects")
+}
+
+model ExamSubject {
+  id               String   @id @default(cuid()) @db.VarChar(36)
+  examId           String   @map("exam_id") @db.VarChar(36)
+  subjectId        String   @map("subject_id") @db.VarChar(36)
+  weightagePercent Decimal? @map("weightage_percent") @db.Decimal(5, 2)
+  sortOrder        Int      @default(0) @map("sort_order")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  exam    Exam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, subjectId])
+  @@index([subjectId])
+  @@map("exam_subjects")
+}
+
+model ExamSection {
+  id                       String   @id @default(cuid()) @db.VarChar(36)
+  examId                   String   @map("exam_id") @db.VarChar(36)
+  subjectId                String?  @map("subject_id") @db.VarChar(36)
+  title                    String   @db.VarChar(140)
+  questionCount            Int      @default(10) @map("question_count")
+  positiveMarks            Decimal  @default(4.00) @map("positive_marks") @db.Decimal(6, 2)
+  negativeMarks            Decimal  @default(1.00) @map("negative_marks") @db.Decimal(6, 2)
+  allowedQuestionTypesJson Json?    @map("allowed_question_types_json")
+  sortOrder                Int      @default(0) @map("sort_order")
+  createdAt                DateTime @default(now()) @map("created_at")
+  updatedAt                DateTime @updatedAt @map("updated_at")
+
+  exam    Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+
+  @@index([examId, sortOrder])
+  @@map("exam_sections")
+}
+
+model Syllabus {
+  id           String   @id @default(cuid()) @db.VarChar(36)
+  examId       String   @map("exam_id") @db.VarChar(36)
+  subjectId    String   @map("subject_id") @db.VarChar(36)
+  version      String   @default("1.0") @db.VarChar(32)
+  title        String   @db.VarChar(180)
+  academicYear String?  @map("academic_year") @db.VarChar(32)
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  exam     Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject  Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  chapters Chapter[]
+
+  @@unique([examId, subjectId, version])
+  @@index([subjectId])
+  @@map("syllabuses")
+}
+
+model Chapter {
+  id               String   @id @default(cuid()) @db.VarChar(36)
+  syllabusId       String   @map("syllabus_id") @db.VarChar(36)
+  code             String   @db.VarChar(64)
+  title            String   @db.VarChar(180)
+  sortOrder        Int      @default(0) @map("sort_order")
+  weightagePercent Decimal? @map("weightage_percent") @db.Decimal(5, 2)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  syllabus          Syllabus           @relation(fields: [syllabusId], references: [id], onDelete: Cascade)
+  topics            Topic[]
+  questions         Question[]
+  learningResources LearningResource[]
+
+  @@unique([syllabusId, code])
+  @@index([syllabusId, sortOrder])
+  @@map("chapters")
+}
+
+model Topic {
+  id               String   @id @default(cuid()) @db.VarChar(36)
+  chapterId        String   @map("chapter_id") @db.VarChar(36)
+  parentTopicId    String?  @map("parent_topic_id") @db.VarChar(36)
+  title            String   @db.VarChar(180)
+  slug             String   @db.VarChar(180)
+  estimatedMinutes Int      @default(45) @map("estimated_minutes")
+  sortOrder        Int      @default(0) @map("sort_order")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  chapter           Chapter            @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  parentTopic       Topic?             @relation("TopicHierarchy", fields: [parentTopicId], references: [id], onDelete: SetNull)
+  subTopics         Topic[]            @relation("TopicHierarchy")
+  learningResources LearningResource[]
+  aiConversations   AIConversation[]
+  generatedNotes    GeneratedNote[]
+  mindMaps          MindMap[]
+  flashcardDecks    FlashcardDeck[]
+  generatedQuizzes  GeneratedQuiz[]
+  revisionItems     RevisionItem[]
+  questions         Question[]
+  practiceSessions  PracticeSession[]
+
+  @@unique([chapterId, slug])
+  @@index([parentTopicId])
+  @@map("topics")
+}
+
+// ============================================================================
+// 3. PART 6 — LEARNING RESOURCE MANAGEMENT & DOCUMENT PROCESSING
+// ============================================================================
+
+model ResourceFolder {
+  id             String   @id @default(cuid()) @db.VarChar(36)
+  userId         String   @map("user_id") @db.VarChar(36)
+  parentFolderId String?  @map("parent_folder_id") @db.VarChar(36)
+  name           String   @db.VarChar(120)
+  color          String?  @db.VarChar(24)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentFolder ResourceFolder?    @relation("FolderHierarchy", fields: [parentFolderId], references: [id], onDelete: SetNull)
+  subFolders   ResourceFolder[]   @relation("FolderHierarchy")
+  resources    LearningResource[]
+
+  @@unique([userId, parentFolderId, name])
+  @@index([userId])
+  @@map("resource_folders")
+}
+
+model LearningResource {
+  id               String             @id @default(cuid()) @db.VarChar(36)
+  userId           String?            @map("user_id") @db.VarChar(36)
+  folderId         String?            @map("folder_id") @db.VarChar(36)
+  subjectId        String?            @map("subject_id") @db.VarChar(36)
+  examId           String?            @map("exam_id") @db.VarChar(36)
+  chapterId        String?            @map("chapter_id") @db.VarChar(36)
+  topicId          String?            @map("topic_id") @db.VarChar(36)
+  title            String             @db.VarChar(200)
+  description      String?            @db.Text
+  resourceType     ResourceType       @map("resource_type")
+  visibility       ResourceVisibility @default(PRIVATE)
+  externalUrl      String?            @map("external_url") @db.VarChar(1000)
+  sourcePlatform   String?            @map("source_platform") @db.VarChar(80)
+  sourceKind       String?            @map("source_kind") @db.VarChar(40)
+  storageObjectKey String?            @unique @map("storage_object_key") @db.VarChar(255)
+  mimeType         String?            @map("mime_type") @db.VarChar(120)
+  fileSizeBytes    Int?               @map("file_size_bytes")
+  rightsAttested   Boolean            @default(false) @map("rights_attested")
+  isBookmarked     Boolean            @default(false) @map("is_bookmarked")
+  processingStatus ProcessingStatus   @default(QUEUED) @map("processing_status")
+  metadataJson     Json?              @map("metadata_json")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  updatedAt        DateTime           @updatedAt @map("updated_at")
+  deletedAt        DateTime?          @map("deleted_at")
+
+  user             User?                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folder           ResourceFolder?         @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  subject          Subject?                @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  exam             Exam?                   @relation(fields: [examId], references: [id], onDelete: SetNull)
+  chapter          Chapter?                @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  topic            Topic?                  @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  files            ResourceFile[]
+  contents         ExtractedContent[]
+  processingJobs   ResourceProcessingJob[]
+  tagLinks         ResourceTagOnResource[]
+  documentChunks   DocumentChunk[]
+  aiConversations  AIConversation[]
+  generatedNotes   GeneratedNote[]
+  mindMaps           MindMap[]
+  flashcardDecks     FlashcardDeck[]
+  generatedQuizzes   GeneratedQuiz[]
+  revisionItems      RevisionItem[]
+  resourceSource           ResourceSource?
+  resourceTranscript       ResourceTranscript?
+  importedBatchMaterials   ImportedLearningMaterial[]
+  lectureStudySessions     LectureStudySession[]
+  batchLectureLinks        BatchLectureLink[]
+
+  @@index([userId, visibility, deletedAt])
+  @@index([userId, sourcePlatform])
+  @@index([folderId])
+  @@index([subjectId, examId, chapterId, topicId])
+  @@index([resourceType, processingStatus])
+  @@map("learning_resources")
+}
+
+model ResourceFile {
+  id               String   @id @default(cuid()) @db.VarChar(36)
+  resourceId       String   @map("resource_id") @db.VarChar(36)
+  userId           String   @map("user_id") @db.VarChar(36)
+  originalFilename String   @map("original_filename") @db.VarChar(255)
+  storedFilename   String   @unique @map("stored_filename") @db.VarChar(255)
+  storagePath      String   @map("storage_path") @db.VarChar(500)
+  mimeType         String   @map("mime_type") @db.VarChar(120)
+  sizeBytes        Int      @map("size_bytes")
+  checksumSha256   String   @map("checksum_sha256") @db.VarChar(64)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  resource LearningResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([resourceId])
+  @@index([userId, checksumSha256])
+  @@map("resource_files")
+}
+
+model ExtractedContent {
+  id           String              @id @default(cuid()) @db.VarChar(36)
+  resourceId   String              @map("resource_id") @db.VarChar(36)
+  userId       String              @map("user_id") @db.VarChar(36)
+  pageNumber   Int                 @default(1) @map("page_number")
+  chunkIndex   Int                 @default(0) @map("chunk_index")
+  sourceMethod ContentSourceMethod @default(PDF_TEXT) @map("source_method")
+  contentText  String              @map("content_text") @db.LongText
+  wordCount    Int                 @default(0) @map("word_count")
+  charCount    Int                 @default(0) @map("char_count")
+  metadataJson Json?               @map("metadata_json")
+  createdAt    DateTime            @default(now()) @map("created_at")
+  updatedAt    DateTime            @updatedAt @map("updated_at")
+
+  resource LearningResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([resourceId, pageNumber, chunkIndex])
+  @@index([userId, resourceId])
+  @@map("extracted_contents")
+}
+
+model ResourceProcessingJob {
+  id           String              @id @default(cuid()) @db.VarChar(36)
+  resourceId   String              @map("resource_id") @db.VarChar(36)
+  userId       String              @map("user_id") @db.VarChar(36)
+  status       ProcessingJobStatus @default(QUEUED)
+  stage        String              @default("QUEUED") @db.VarChar(64)
+  attemptCount Int                 @default(0) @map("attempt_count")
+  ocrUsed      Boolean             @default(false) @map("ocr_used")
+  errorMessage String?             @map("error_message") @db.Text
+  startedAt    DateTime?           @map("started_at")
+  completedAt  DateTime?           @map("completed_at")
+  createdAt    DateTime            @default(now()) @map("created_at")
+  updatedAt    DateTime            @updatedAt @map("updated_at")
+
+  resource LearningResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([resourceId, createdAt])
+  @@index([userId, status])
+  @@map("resource_processing_jobs")
+}
+
+model ResourceSource {
+  id                   String   @id @default(cuid()) @db.VarChar(36)
+  resourceId           String   @unique @map("resource_id") @db.VarChar(36)
+  userId               String   @map("user_id") @db.VarChar(36)
+  sourceUrl            String   @map("source_url") @db.VarChar(1000)
+  normalizedUrl        String   @map("normalized_url") @db.VarChar(1000)
+  platformCode         String   @map("platform_code") @db.VarChar(64)
+  platformName         String   @map("platform_name") @db.VarChar(120)
+  domain               String   @db.VarChar(255)
+  lectureType          String   @map("lecture_type") @db.VarChar(40)
+  integrationMode      String   @map("integration_mode") @db.VarChar(40)
+  videoId              String?  @map("video_id") @db.VarChar(40)
+  playlistId           String?  @map("playlist_id") @db.VarChar(64)
+  channelName          String?  @map("channel_name") @db.VarChar(160)
+  thumbnailUrl         String?  @map("thumbnail_url") @db.VarChar(500)
+  accessState          String   @default("PUBLIC") @map("access_state") @db.VarChar(40)
+  officialApiAvailable Boolean  @default(false) @map("official_api_available")
+  requiresAuth         Boolean  @default(false) @map("requires_auth")
+  statusNote           String?  @map("status_note") @db.VarChar(500)
+  metadataJson         Json?    @map("metadata_json")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  resource LearningResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, platformCode])
+  @@index([videoId])
+  @@map("resource_sources")
+}
+
+model ResourceTranscript {
+  id                        String   @id @default(cuid()) @db.VarChar(36)
+  resourceId                String   @unique @map("resource_id") @db.VarChar(36)
+  userId                    String   @map("user_id") @db.VarChar(36)
+  sourceMethod              String   @default("AUTO_CAPTIONS") @map("source_method") @db.VarChar(40)
+  language                  String   @default("en") @db.VarChar(16)
+  availabilityStatus        String   @default("UNAVAILABLE") @map("availability_status") @db.VarChar(40)
+  availabilityMessage       String   @map("availability_message") @db.VarChar(500)
+  transcriptText            String?  @map("transcript_text") @db.LongText
+  segmentsJson              Json?    @map("segments_json")
+  wordCount                 Int      @default(0) @map("word_count")
+  mediaChecksumSha256       String?  @map("media_checksum_sha256") @db.VarChar(64)
+  sttProvider               String?  @map("stt_provider") @db.VarChar(32)
+  durationSeconds           Int?     @map("duration_seconds")
+  uncertainTermsJson        Json?    @map("uncertain_terms_json")
+  transcriptionWarningsJson Json?    @map("transcription_warnings_json")
+  createdAt                 DateTime @default(now()) @map("created_at")
+  updatedAt                 DateTime @updatedAt @map("updated_at")
+
+  resource LearningResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, availabilityStatus])
+  @@map("resource_transcripts")
+}
+
+model ResourceTag {
+  id        String   @id @default(cuid()) @db.VarChar(36)
+  userId    String   @map("user_id") @db.VarChar(36)
+  name      String   @db.VarChar(60)
+  slug      String   @db.VarChar(64)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user      User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resources ResourceTagOnResource[]
+
+  @@unique([userId, slug])
+  @@index([userId])
+  @@map("resource_tags")
+}
+
+model ResourceTagOnResource {
+  resourceId String   @map("resource_id") @db.VarChar(36)
+  tagId      String   @map("tag_id") @db.VarChar(36)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  resource LearningResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  tag      ResourceTag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([resourceId, tagId])
+  @@index([tagId])
+  @@map("resource_tag_links")
+}
+
+// ============================================================================
+// 4. PART 7 — AI LEARNING ENGINE (TUTOR, NOTES, MIND MAPS, FLASHCARDS, QUIZ, RAG)
+// ============================================================================
+
+model DocumentChunk {
+  id            String   @id @default(cuid()) @db.VarChar(36)
+  resourceId    String   @map("resource_id") @db.VarChar(36)
+  userId        String   @map("user_id") @db.VarChar(36)
+  pageNumber    Int      @default(1) @map("page_number")
+  chunkIndex    Int      @default(0) @map("chunk_index")
+  contentText   String   @map("content_text") @db.Text
+  tokenEstimate Int      @default(0) @map("token_estimate")
+  keywordsJson  Json?    @map("keywords_json")
+  embeddingJson Json?    @map("embedding_json")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  resource LearningResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([resourceId, pageNumber, chunkIndex])
+  @@index([userId, resourceId])
+  @@map("document_chunks")
+}
+
+model AIConversation {
+  id                String           @id @default(cuid()) @db.VarChar(36)
+  userId            String           @map("user_id") @db.VarChar(36)
+  resourceId        String?          @map("resource_id") @db.VarChar(36)
+  subjectId         String?          @map("subject_id") @db.VarChar(36)
+  examId            String?          @map("exam_id") @db.VarChar(36)
+  topicId           String?          @map("topic_id") @db.VarChar(36)
+  title             String           @db.VarChar(200)
+  conversationKind  ConversationKind @default(TUTOR) @map("conversation_kind")
+  explanationLevel  ExplanationLevel @default(INTERMEDIATE) @map("explanation_level")
+  learningCategory  LearnerCategory  @default(COMPETITIVE) @map("learning_category")
+  explanationStyle  ExplanationStyle @default(STEP_BY_STEP) @map("explanation_style")
+  preferredLanguage String           @default("English") @map("preferred_language") @db.VarChar(64)
+  isSaved           Boolean          @default(false) @map("is_saved")
+  createdAt         DateTime         @default(now()) @map("created_at")
+  updatedAt         DateTime         @updatedAt @map("updated_at")
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource LearningResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  subject  Subject?          @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  exam     Exam?             @relation(fields: [examId], references: [id], onDelete: SetNull)
+  topic    Topic?            @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  messages AIMessage[]
+
+  @@index([userId, conversationKind, updatedAt])
+  @@index([resourceId])
+  @@map("ai_conversations")
+}
+
+model AIMessage {
+  id             String        @id @default(cuid()) @db.VarChar(36)
+  conversationId String        @map("conversation_id") @db.VarChar(36)
+  userId         String        @map("user_id") @db.VarChar(36)
+  role           AIMessageRole
+  content        String        @db.LongText
+  citationsJson  Json?         @map("citations_json")
+  modelUsed      String?       @map("model_used") @db.VarChar(80)
+  sourceKind     String?       @map("source_kind") @db.VarChar(24)
+  isUncertain    Boolean       @default(false) @map("is_uncertain")
+  inputTokens    Int           @default(0) @map("input_tokens")
+  outputTokens   Int           @default(0) @map("output_tokens")
+  isBookmarked   Boolean       @default(false) @map("is_bookmarked")
+  createdAt      DateTime      @default(now()) @map("created_at")
+
+  conversation AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@index([userId, isBookmarked])
+  @@map("ai_messages")
+}
+
+model GeneratedNote {
+  id              String           @id @default(cuid()) @db.VarChar(36)
+  userId          String           @map("user_id") @db.VarChar(36)
+  resourceId      String?          @map("resource_id") @db.VarChar(36)
+  subjectId       String?          @map("subject_id") @db.VarChar(36)
+  examId          String?          @map("exam_id") @db.VarChar(36)
+  topicId         String?          @map("topic_id") @db.VarChar(36)
+  title           String           @db.VarChar(200)
+  noteFormat      NoteOutputFormat @default(DETAILED) @map("note_format")
+  sourceScope     String?          @map("source_scope") @db.VarChar(120)
+  contentMarkdown String           @map("content_markdown") @db.LongText
+  sectionsJson    Json?            @map("sections_json")
+  modelUsed       String?          @map("model_used") @db.VarChar(80)
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource LearningResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  subject  Subject?          @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  exam     Exam?             @relation(fields: [examId], references: [id], onDelete: SetNull)
+  topic    Topic?            @relation(fields: [topicId], references: [id], onDelete: SetNull)
+
+  @@index([userId, updatedAt])
+  @@index([resourceId])
+  @@map("generated_notes")
+}
+
+model MindMap {
+  id           String   @id @default(cuid()) @db.VarChar(36)
+  userId       String   @map("user_id") @db.VarChar(36)
+  resourceId   String?  @map("resource_id") @db.VarChar(36)
+  subjectId    String?  @map("subject_id") @db.VarChar(36)
+  examId       String?  @map("exam_id") @db.VarChar(36)
+  topicId      String?  @map("topic_id") @db.VarChar(36)
+  title        String   @db.VarChar(200)
+  rootNodeJson Json     @map("root_node_json")
+  modelUsed    String?  @map("model_used") @db.VarChar(80)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource LearningResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  subject  Subject?          @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  exam     Exam?             @relation(fields: [examId], references: [id], onDelete: SetNull)
+  topic    Topic?            @relation(fields: [topicId], references: [id], onDelete: SetNull)
+
+  @@index([userId, updatedAt])
+  @@map("mind_maps")
+}
+
+model FlashcardDeck {
+  id          String          @id @default(cuid()) @db.VarChar(36)
+  userId      String          @map("user_id") @db.VarChar(36)
+  resourceId  String?         @map("resource_id") @db.VarChar(36)
+  subjectId   String?         @map("subject_id") @db.VarChar(36)
+  examId      String?         @map("exam_id") @db.VarChar(36)
+  topicId     String?         @map("topic_id") @db.VarChar(36)
+  title       String          @db.VarChar(200)
+  description String?         @db.VarChar(500)
+  difficulty  DifficultyLevel @default(MEDIUM)
+  cardCount   Int             @default(0) @map("card_count")
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource LearningResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  subject  Subject?          @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  exam     Exam?             @relation(fields: [examId], references: [id], onDelete: SetNull)
+  topic    Topic?            @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  cards    Flashcard[]
+
+  @@index([userId, updatedAt])
+  @@map("flashcard_decks")
+}
+
+model Flashcard {
+  id              String                 @id @default(cuid()) @db.VarChar(36)
+  deckId          String                 @map("deck_id") @db.VarChar(36)
+  userId          String                 @map("user_id") @db.VarChar(36)
+  frontQuestion   String                 @map("front_question") @db.Text
+  backAnswer      String                 @map("back_answer") @db.Text
+  topicName       String?                @map("topic_name") @db.VarChar(120)
+  subjectName     String?                @map("subject_name") @db.VarChar(120)
+  difficulty      DifficultyLevel        @default(MEDIUM)
+  explanation     String?                @db.Text
+  sourceReference String?                @map("source_reference") @db.VarChar(255)
+  masteryStatus   FlashcardMasteryStatus @default(NEW) @map("mastery_status")
+  easeFactor      Float                  @default(2.5) @map("ease_factor")
+  intervalDays    Int                    @default(0) @map("interval_days")
+  repetitions     Int                    @default(0)
+  nextReviewAt    DateTime?              @map("next_review_at")
+  lastReviewedAt  DateTime?              @map("last_reviewed_at")
+  createdAt       DateTime               @default(now()) @map("created_at")
+  updatedAt       DateTime               @updatedAt @map("updated_at")
+
+  deck FlashcardDeck @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([deckId])
+  @@index([userId, masteryStatus, nextReviewAt])
+  @@map("flashcards")
+}
+
+model GeneratedQuiz {
+  id            String             @id @default(cuid()) @db.VarChar(36)
+  userId        String             @map("user_id") @db.VarChar(36)
+  resourceId    String?            @map("resource_id") @db.VarChar(36)
+  subjectId     String?            @map("subject_id") @db.VarChar(36)
+  examId        String?            @map("exam_id") @db.VarChar(36)
+  topicId       String?            @map("topic_id") @db.VarChar(36)
+  title            String             @db.VarChar(200)
+  subjectName      String?            @map("subject_name") @db.VarChar(120)
+  chapterTitle     String?            @map("chapter_title") @db.VarChar(180)
+  questionType     AIQuizQuestionType @default(MCQ_SINGLE) @map("question_type")
+  difficulty       DifficultyLevel    @default(MEDIUM)
+  questionCount    Int                @default(5) @map("question_count")
+  timeLimitMinutes Int                @default(15) @map("time_limit_minutes")
+  positiveMarks    Decimal            @default(4.00) @map("positive_marks") @db.Decimal(5, 2)
+  negativeMarks    Decimal            @default(1.00) @map("negative_marks") @db.Decimal(5, 2)
+  isAiGenerated    Boolean            @default(true) @map("is_ai_generated")
+  lastScore     Decimal?           @map("last_score") @db.Decimal(6, 2)
+  completedAt   DateTime?          @map("completed_at")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+
+  user      User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource  LearningResource?   @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  subject   Subject?            @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  exam      Exam?               @relation(fields: [examId], references: [id], onDelete: SetNull)
+  topic     Topic?              @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  questions GeneratedQuestion[]
+
+  @@index([userId, updatedAt])
+  @@map("generated_quizzes")
+}
+
+model GeneratedQuestion {
+  id              String             @id @default(cuid()) @db.VarChar(36)
+  quizId          String             @map("quiz_id") @db.VarChar(36)
+  userId          String             @map("user_id") @db.VarChar(36)
+  questionType    AIQuizQuestionType @map("question_type")
+  difficulty      DifficultyLevel    @default(MEDIUM)
+  stem            String             @db.Text
+  optionsJson     Json?              @map("options_json")
+  correctAnswer   String             @map("correct_answer") @db.Text
+  explanation     String             @db.Text
+  sourceReference String?            @map("source_reference") @db.VarChar(255)
+  isAiGenerated   Boolean            @default(true) @map("is_ai_generated")
+  userAnswer      String?            @map("user_answer") @db.Text
+  isCorrect       Boolean?           @map("is_correct")
+  sortOrder       Int                @default(0) @map("sort_order")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+
+  quiz GeneratedQuiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([quizId, sortOrder])
+  @@index([userId, isCorrect])
+  @@map("generated_questions")
+}
+
+model AIUsageLog {
+  id               String        @id @default(cuid()) @db.VarChar(36)
+  userId           String        @map("user_id") @db.VarChar(36)
+  provider         String        @default("gemini") @db.VarChar(24)
+  feature          AIFeatureType
+  modelUsed        String        @map("model_used") @db.VarChar(80)
+  inputTokens      Int           @default(0) @map("input_tokens")
+  outputTokens     Int           @default(0) @map("output_tokens")
+  estimatedCostUsd Decimal       @default(0) @map("estimated_cost_usd") @db.Decimal(12, 6)
+  latencyMs        Int           @default(0) @map("latency_ms")
+  status           AIUsageStatus @default(SUCCESS)
+  errorMessage     String?       @map("error_message") @db.Text
+  createdAt        DateTime      @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, provider, createdAt])
+  @@index([feature, status])
+  @@map("ai_usage_logs")
+}
+
+model RevisionItem {
+  id              String             @id @default(cuid()) @db.VarChar(36)
+  userId          String             @map("user_id") @db.VarChar(36)
+  resourceId      String?            @map("resource_id") @db.VarChar(36)
+  subjectId       String?            @map("subject_id") @db.VarChar(36)
+  topicId         String?            @map("topic_id") @db.VarChar(36)
+  itemType        RevisionItemType   @map("item_type")
+  title           String             @db.VarChar(200)
+  summary         String             @db.Text
+  sourceReference String?            @map("source_reference") @db.VarChar(255)
+  priorityScore   Int                @default(50) @map("priority_score")
+  status          RevisionItemStatus @default(DUE)
+  nextReviewAt    DateTime?          @map("next_review_at")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource LearningResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  subject  Subject?          @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  topic    Topic?            @relation(fields: [topicId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status, priorityScore])
+  @@map("revision_items")
+}
+
+// ============================================================================
+// 5. PART 9 — SMART STUDY PLANNER, REVISION ENGINE & STUDENT ANALYTICS
+// ============================================================================
+
+model LearningGoal {
+  id                    String          @id @default(cuid()) @db.VarChar(36)
+  userId                String          @map("user_id") @db.VarChar(36)
+  examId                String?         @map("exam_id") @db.VarChar(36)
+  goalCategory          LearnerCategory @default(COMPETITIVE) @map("goal_category")
+  educationLevel        String          @map("education_level") @db.VarChar(120)
+  courseOrDegree        String          @map("course_or_degree") @db.VarChar(140)
+  targetTitle           String          @map("target_title") @db.VarChar(180)
+  examDate              DateTime?       @map("exam_date") @db.Date
+  targetScore           String?         @map("target_score") @db.VarChar(80)
+  subjectsJson          Json?           @map("subjects_json")
+  completedChaptersJson Json?           @map("completed_chapters_json")
+  pendingChaptersJson   Json?           @map("pending_chapters_json")
+  strongSubjectsJson    Json?           @map("strong_subjects_json")
+  weakSubjectsJson      Json?           @map("weak_subjects_json")
+  skillTagsJson         Json?           @map("skill_tags_json")
+  isActive              Boolean         @default(true) @map("is_active")
+  createdAt             DateTime        @default(now()) @map("created_at")
+  updatedAt             DateTime        @updatedAt @map("updated_at")
+
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam       Exam?           @relation(fields: [examId], references: [id], onDelete: SetNull)
+  studyPlans StudyPlan[]
+  milestones ExamMilestone[]
+
+  @@index([userId, isActive])
+  @@index([examId])
+  @@map("learning_goals")
+}
+
+model StudyAvailability {
+  id                   String             @id @default(cuid()) @db.VarChar(36)
+  userId               String             @unique @map("user_id") @db.VarChar(36)
+  dailyStudyHours      Float              @default(2.0) @map("daily_study_hours")
+  preferredSlot        PreferredStudySlot @default(EVENING) @map("preferred_slot")
+  preferredStartTime   String?            @map("preferred_start_time") @db.VarChar(8)
+  weeklyHolidaysJson   Json?              @map("weekly_holidays_json")
+  unavailableDatesJson Json?              @map("unavailable_dates_json")
+  createdAt            DateTime           @default(now()) @map("created_at")
+  updatedAt            DateTime           @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("study_availabilities")
+}
+
+model StudyPlan {
+  id                 String          @id @default(cuid()) @db.VarChar(36)
+  userId             String          @map("user_id") @db.VarChar(36)
+  goalId             String?         @map("goal_id") @db.VarChar(36)
+  examId             String?         @map("exam_id") @db.VarChar(36)
+  title              String          @db.VarChar(180)
+  planKind           StudyPlanKind   @default(WEEKLY) @map("plan_kind")
+  startDate          DateTime        @map("start_date") @db.Date
+  targetDate         DateTime        @map("target_date") @db.Date
+  dailyTargetMinutes Int             @default(90) @map("daily_target_minutes")
+  status             StudyPlanStatus @default(ACTIVE)
+  explanation        String?         @db.Text
+  scheduleConfigJson Json?           @map("schedule_config_json")
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goal  LearningGoal?   @relation(fields: [goalId], references: [id], onDelete: SetNull)
+  exam  Exam?           @relation(fields: [examId], references: [id], onDelete: SetNull)
+  tasks StudyPlanTask[]
+
+  @@index([userId, status])
+  @@index([examId])
+  @@map("study_plans")
+}
+
+model StudyPlanTask {
+  id                 String            @id @default(cuid()) @db.VarChar(36)
+  planId             String            @map("plan_id") @db.VarChar(36)
+  userId             String            @map("user_id") @db.VarChar(36)
+  subjectId          String?           @map("subject_id") @db.VarChar(36)
+  subjectName        String            @map("subject_name") @db.VarChar(120)
+  chapterTitle       String?           @map("chapter_title") @db.VarChar(180)
+  topicTitle         String            @map("topic_title") @db.VarChar(180)
+  activityType       StudyActivityType @default(LEARN_CONCEPT) @map("activity_type")
+  estimatedMinutes   Int               @default(45) @map("estimated_minutes")
+  priority           TaskPriority      @default(MEDIUM)
+  scheduledDate      DateTime          @map("scheduled_date") @db.Date
+  timeSlotLabel      String?           @map("time_slot_label") @db.VarChar(40)
+  status             StudyTaskStatus   @default(PENDING)
+  linkedResourceId   String?           @map("linked_resource_id") @db.VarChar(36)
+  linkedDppOrTestRef String?           @map("linked_dpp_or_test_ref") @db.VarChar(64)
+  adaptationReason   String?           @map("adaptation_reason") @db.VarChar(300)
+  completedAt        DateTime?         @map("completed_at")
+  createdAt          DateTime          @default(now()) @map("created_at")
+  updatedAt          DateTime          @updatedAt @map("updated_at")
+
+  plan     StudyPlan      @relation(fields: [planId], references: [id], onDelete: Cascade)
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions StudySession[]
+
+  @@index([userId, scheduledDate, status])
+  @@index([planId])
+  @@map("study_plan_tasks")
+}
+
+model StudySession {
+  id              String            @id @default(cuid()) @db.VarChar(36)
+  userId          String            @map("user_id") @db.VarChar(36)
+  planTaskId      String?           @map("plan_task_id") @db.VarChar(36)
+  subjectName     String            @map("subject_name") @db.VarChar(120)
+  topicTitle      String            @map("topic_title") @db.VarChar(180)
+  activityType    StudyActivityType @default(LEARN_CONCEPT) @map("activity_type")
+  durationMinutes Int               @default(30) @map("duration_minutes")
+  focusRating     Int?              @map("focus_rating")
+  notes           String?           @db.Text
+  startedAt       DateTime          @default(now()) @map("started_at")
+  endedAt         DateTime?         @map("ended_at")
+
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planTask StudyPlanTask? @relation(fields: [planTaskId], references: [id], onDelete: SetNull)
+
+  @@index([userId, startedAt])
+  @@map("study_sessions")
+}
+
+model SyllabusProgress {
+  id               String              @id @default(cuid()) @db.VarChar(36)
+  userId           String              @map("user_id") @db.VarChar(36)
+  subjectName      String              @map("subject_name") @db.VarChar(120)
+  chapterTitle     String              @map("chapter_title") @db.VarChar(180)
+  topicTitle       String              @map("topic_title") @db.VarChar(180)
+  status           SyllabusTopicStatus @default(NOT_STARTED)
+  practiceAttempts Int                 @default(0) @map("practice_attempts")
+  practiceAccuracy Decimal?            @map("practice_accuracy") @db.Decimal(5, 2)
+  revisionCount    Int                 @default(0) @map("revision_count")
+  selfDifficulty   Int?                @map("self_difficulty")
+  lastPracticedAt  DateTime?           @map("last_practiced_at")
+  createdAt        DateTime            @default(now()) @map("created_at")
+  updatedAt        DateTime            @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, subjectName, chapterTitle, topicTitle])
+  @@index([userId, status])
+  @@map("syllabus_progress")
+}
+
+model TopicMastery {
+  id                String    @id @default(cuid()) @db.VarChar(36)
+  userId            String    @map("user_id") @db.VarChar(36)
+  topicKey          String    @map("topic_key") @db.VarChar(160)
+  subjectName       String    @map("subject_name") @db.VarChar(120)
+  topicName         String    @map("topic_name") @db.VarChar(180)
+  attemptsCount     Int       @default(0) @map("attempts_count")
+  correctCount      Int       @default(0) @map("correct_count")
+  avgTimeSeconds    Int       @default(0) @map("avg_time_seconds")
+  masteryScore      Decimal   @default(0.00) @map("mastery_score") @db.Decimal(5, 2)
+  isWeakTopic       Boolean   @default(false) @map("is_weak_topic")
+  weakReason        String?   @map("weak_reason") @db.VarChar(300)
+  lastEvaluatedAt   DateTime? @map("last_evaluated_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topicKey])
+  @@index([userId, isWeakTopic])
+  @@map("topic_masteries")
+}
+
+model RevisionSchedule {
+  id             String                 @id @default(cuid()) @db.VarChar(36)
+  userId         String                 @map("user_id") @db.VarChar(36)
+  sourceKind     RevisionSourceKind     @map("source_kind")
+  sourceRefId    String                 @map("source_ref_id") @db.VarChar(64)
+  title          String                 @db.VarChar(200)
+  subjectName    String?                @map("subject_name") @db.VarChar(120)
+  topicName      String?                @map("topic_name") @db.VarChar(180)
+  easeFactor     Float                  @default(2.5) @map("ease_factor")
+  intervalDays   Int                    @default(1) @map("interval_days")
+  repetitions    Int                    @default(0)
+  dueAt          DateTime               @map("due_at")
+  status         RevisionScheduleStatus @default(DUE)
+  lastRating     RevisionRating?        @map("last_rating")
+  reviewCount    Int                    @default(0) @map("review_count")
+  correctReviews Int                    @default(0) @map("correct_reviews")
+  createdAt      DateTime               @default(now()) @map("created_at")
+  updatedAt      DateTime               @updatedAt @map("updated_at")
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attempts RevisionAttempt[]
+
+  @@unique([userId, sourceKind, sourceRefId])
+  @@index([userId, status, dueAt])
+  @@map("revision_schedules")
+}
+
+model RevisionAttempt {
+  id          String         @id @default(cuid()) @db.VarChar(36)
+  scheduleId  String         @map("schedule_id") @db.VarChar(36)
+  userId      String         @map("user_id") @db.VarChar(36)
+  rating      RevisionRating
+  notes       String?        @db.VarChar(400)
+  attemptedAt DateTime       @default(now()) @map("attempted_at")
+
+  schedule RevisionSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, attemptedAt])
+  @@map("revision_attempts")
+}
+
+model StudentAnalytics {
+  id              String   @id @default(cuid()) @db.VarChar(36)
+  userId          String   @map("user_id") @db.VarChar(36)
+  snapshotDate    DateTime @map("snapshot_date") @db.Date
+  studyMinutes    Int      @default(0) @map("study_minutes")
+  tasksCompleted  Int      @default(0) @map("tasks_completed")
+  questionsSolved Int      @default(0) @map("questions_solved")
+  correctCount    Int      @default(0) @map("correct_count")
+  revisionsDone   Int      @default(0) @map("revisions_done")
+  metricsJson     Json?    @map("metrics_json")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, snapshotDate])
+  @@index([userId, snapshotDate])
+  @@map("student_analytics_snapshots")
+}
+
+model StudyReminder {
+  id           String              @id @default(cuid()) @db.VarChar(36)
+  userId       String              @map("user_id") @db.VarChar(36)
+  triggerType  ReminderTriggerType @map("trigger_type")
+  title        String              @db.VarChar(160)
+  body         String              @db.VarChar(500)
+  scheduledFor DateTime            @map("scheduled_for")
+  isSent       Boolean             @default(false) @map("is_sent")
+  createdAt    DateTime            @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isSent, scheduledFor])
+  @@map("study_reminders")
+}
+
+model ExamMilestone {
+  id          String       @id @default(cuid()) @db.VarChar(36)
+  userId      String       @map("user_id") @db.VarChar(36)
+  goalId      String       @map("goal_id") @db.VarChar(36)
+  title       String       @db.VarChar(160)
+  targetDate  DateTime     @map("target_date") @db.Date
+  isCompleted Boolean      @default(false) @map("is_completed")
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  user User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goal LearningGoal @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@index([userId, targetDate])
+  @@map("exam_milestones")
+}
+
+model Question {
+  id                     String                     @id @default(cuid()) @db.VarChar(36)
+  examId                 String?                    @map("exam_id") @db.VarChar(36)
+  subjectId              String?                    @map("subject_id") @db.VarChar(36)
+  chapterId              String?                    @map("chapter_id") @db.VarChar(36)
+  topicId                String?                    @map("topic_id") @db.VarChar(36)
+  subtopic               String?                    @db.VarChar(140)
+  customExamName         String?                    @map("custom_exam_name") @db.VarChar(160)
+  customSubjectName      String?                    @map("custom_subject_name") @db.VarChar(160)
+  customChapterNamesJson Json?                      @map("custom_chapter_names_json")
+  customTopicName        String?                    @map("custom_topic_name") @db.VarChar(200)
+  generationBatchId      String?                    @map("generation_batch_id") @db.VarChar(36)
+  isFlaggedIncorrect     Boolean                    @default(false) @map("is_flagged_incorrect")
+  reportReason           String?                    @map("report_reason") @db.VarChar(500)
+  createdByUserId        String?                    @map("created_by_user_id") @db.VarChar(36)
+  questionType           QuestionType               @default(MCQ_SINGLE) @map("question_type")
+  difficulty             DifficultyLevel            @default(MEDIUM)
+  stemMarkdown           String                     @map("stem_markdown") @db.Text
+  optionsJson            Json?                      @map("options_json")
+  correctAnswerKey       String                     @map("correct_answer_key") @db.VarChar(255)
+  acceptedAnswersJson    Json?                      @map("accepted_answers_json")
+  explanationMarkdown    String?                    @map("explanation_markdown") @db.Text
+  marks                  Decimal                    @default(4.00) @db.Decimal(6, 2)
+  negativeMarks          Decimal                    @default(1.00) @map("negative_marks") @db.Decimal(6, 2)
+  recommendedTimeSeconds Int                        @default(90) @map("recommended_time_seconds")
+  isPyq                  Boolean                    @default(false) @map("is_pyq")
+  pyqYear                Int?                       @map("pyq_year")
+  isAiGenerated          Boolean                    @default(false) @map("is_ai_generated")
+  verificationStatus     QuestionVerificationStatus @default(UNVERIFIED_IMPORTED) @map("verification_status")
+  reviewStatus           ReviewStatus               @default(DRAFT) @map("review_status")
+  createdAt              DateTime                   @default(now()) @map("created_at")
+  updatedAt              DateTime                   @updatedAt @map("updated_at")
+
+  exam               Exam?                   @relation(fields: [examId], references: [id], onDelete: SetNull)
+  subject            Subject?                @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  chapter            Chapter?                @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  topic              Topic?                  @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  createdBy          User?                    @relation("QuestionAuthor", fields: [createdByUserId], references: [id], onDelete: SetNull)
+  generationBatch    QuestionGenerationBatch? @relation(fields: [generationBatchId], references: [id], onDelete: SetNull)
+  options            QuestionOption[]
+  source             QuestionSource?
+  verification       QuestionVerification?
+  dppQuestions       DailyPracticeQuestion[]
+  testResponses      TestResponse[]
+  bookmarks          QuestionBookmark[]
+  incorrectQuestions IncorrectQuestion[]
+
+  @@index([examId, subjectId, chapterId, topicId])
+  @@index([topicId, difficulty, reviewStatus])
+  @@index([isPyq, pyqYear, verificationStatus])
+  @@index([isAiGenerated, verificationStatus])
+  @@index([createdByUserId])
+  @@index([generationBatchId])
+  @@map("questions")
+}
+
+model QuestionGenerationBatch {
+  id                String   @id @default(cuid()) @db.VarChar(36)
+  userId            String   @map("user_id") @db.VarChar(36)
+  title             String   @db.VarChar(220)
+  examName          String   @map("exam_name") @db.VarChar(160)
+  subjectName       String   @map("subject_name") @db.VarChar(160)
+  chaptersJson      Json?    @map("chapters_json")
+  topicsJson        Json?    @map("topics_json")
+  difficultyMode    String   @default("MEDIUM") @map("difficulty_mode") @db.VarChar(24)
+  questionTypesJson Json?    @map("question_types_json")
+  sourceMode        String   @default("AI_GENERATED") @map("source_mode") @db.VarChar(32)
+  focusMode         String   @default("GENERAL") @map("focus_mode") @db.VarChar(32)
+  resourceId        String?  @map("resource_id") @db.VarChar(36)
+  questionCount     Int      @default(0) @map("question_count")
+  questionIdsJson   Json?    @map("question_ids_json")
+  providerUsed      String?  @map("provider_used") @db.VarChar(32)
+  modelUsed         String?  @map("model_used") @db.VarChar(80)
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questions Question[]
+
+  @@index([userId, createdAt])
+  @@map("question_generation_batches")
+}
+
+model QuestionOption {
+  id         String  @id @default(cuid()) @db.VarChar(36)
+  questionId String  @map("question_id") @db.VarChar(36)
+  optionKey  String  @map("option_key") @db.VarChar(16)
+  optionText String  @map("option_text") @db.Text
+  isCorrect  Boolean @default(false) @map("is_correct")
+  sortOrder  Int     @default(0) @map("sort_order")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, optionKey])
+  @@index([questionId, sortOrder])
+  @@map("question_options")
+}
+
+model QuestionSource {
+  id                     String   @id @default(cuid()) @db.VarChar(36)
+  questionId             String   @unique @map("question_id") @db.VarChar(36)
+  sourceName             String   @map("source_name") @db.VarChar(180)
+  examinationName        String   @map("examination_name") @db.VarChar(160)
+  year                   Int?
+  shiftOrPaper           String?  @map("shift_or_paper") @db.VarChar(80)
+  attributionNote        String?  @map("attribution_note") @db.VarChar(500)
+  isLicensedOrAuthorized Boolean  @default(true) @map("is_licensed_or_authorized")
+  createdAt              DateTime @default(now()) @map("created_at")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([examinationName, year])
+  @@map("question_sources")
+}
+
+model QuestionVerification {
+  id                String                     @id @default(cuid()) @db.VarChar(36)
+  questionId        String                     @unique @map("question_id") @db.VarChar(36)
+  status            QuestionVerificationStatus @default(UNVERIFIED_IMPORTED)
+  verifiedByUserId  String?                    @map("verified_by_user_id") @db.VarChar(36)
+  verificationNotes String?                    @map("verification_notes") @db.VarChar(500)
+  verifiedAt        DateTime?                  @map("verified_at")
+  createdAt         DateTime                   @default(now()) @map("created_at")
+  updatedAt         DateTime                   @updatedAt @map("updated_at")
+
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  verifiedBy User?    @relation("QuestionVerifier", fields: [verifiedByUserId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@map("question_verifications")
+}
+
+model DailyPracticeSet {
+  id               String                 @id @default(cuid()) @db.VarChar(36)
+  userId           String                 @map("user_id") @db.VarChar(36)
+  examId           String?                @map("exam_id") @db.VarChar(36)
+  title            String                 @db.VarChar(200)
+  dppKind          DppKind                @default(DAILY) @map("dpp_kind")
+  subjectIdsJson   Json?                  @map("subject_ids_json")
+  chapterIdsJson   Json?                  @map("chapter_ids_json")
+  difficulty       DifficultyLevel        @default(MEDIUM)
+  questionCount    Int                    @default(10) @map("question_count")
+  timeLimitMinutes Int                    @default(20) @map("time_limit_minutes")
+  dailyTargetCount Int                    @default(15) @map("daily_target_count")
+  status           SessionExecutionStatus @default(IN_PROGRESS)
+  score            Decimal?               @db.Decimal(8, 2)
+  maxScore         Decimal?               @map("max_score") @db.Decimal(8, 2)
+  accuracyPercent  Decimal?               @map("accuracy_percent") @db.Decimal(5, 2)
+  startedAt        DateTime               @default(now()) @map("started_at")
+  completedAt      DateTime?              @map("completed_at")
+  createdAt        DateTime               @default(now()) @map("created_at")
+  updatedAt        DateTime               @updatedAt @map("updated_at")
+
+  user               User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam               Exam?                   @relation(fields: [examId], references: [id], onDelete: SetNull)
+  questions          DailyPracticeQuestion[]
+  incorrectQuestions IncorrectQuestion[]
+
+  @@index([userId, status, startedAt])
+  @@index([examId])
+  @@map("daily_practice_sets")
+}
+
+model DailyPracticeQuestion {
+  id           String   @id @default(cuid()) @db.VarChar(36)
+  dppSetId     String   @map("dpp_set_id") @db.VarChar(36)
+  questionId   String   @map("question_id") @db.VarChar(36)
+  sortOrder    Int      @default(0) @map("sort_order")
+  userAnswer   String?  @map("user_answer") @db.Text
+  isCorrect    Boolean? @map("is_correct")
+  marksAwarded Decimal? @map("marks_awarded") @db.Decimal(6, 2)
+
+  dppSet   DailyPracticeSet @relation(fields: [dppSetId], references: [id], onDelete: Cascade)
+  question Question         @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([dppSetId, questionId])
+  @@index([dppSetId, sortOrder])
+  @@map("daily_practice_questions")
+}
+
+model MockTest {
+  id              String       @id @default(cuid()) @db.VarChar(36)
+  examId          String       @map("exam_id") @db.VarChar(36)
+  createdByUserId String?      @map("created_by_user_id") @db.VarChar(36)
+  title           String       @db.VarChar(200)
+  testKind        MockTestKind @default(FULL_LENGTH) @map("test_kind")
+  durationMinutes Int          @default(60) @map("duration_minutes")
+  totalMarks      Decimal      @default(100.00) @map("total_marks") @db.Decimal(8, 2)
+  questionCount   Int          @default(0) @map("question_count")
+  instructions    String?      @db.Text
+  questionIdsJson Json?        @map("question_ids_json")
+  isAiGenerated   Boolean      @default(false) @map("is_ai_generated")
+  isPublished     Boolean      @default(true) @map("is_published")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  exam      Exam              @relation(fields: [examId], references: [id], onDelete: Cascade)
+  createdBy User?             @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+  sections  MockTestSection[]
+  attempts  TestAttempt[]
+
+  @@index([examId, testKind, isPublished])
+  @@map("mock_tests")
+}
+
+model MockTestSection {
+  id            String   @id @default(cuid()) @db.VarChar(36)
+  mockTestId    String   @map("mock_test_id") @db.VarChar(36)
+  subjectId     String?  @map("subject_id") @db.VarChar(36)
+  title         String   @db.VarChar(140)
+  questionCount Int      @default(0) @map("question_count")
+  positiveMarks Decimal  @default(4.00) @map("positive_marks") @db.Decimal(6, 2)
+  negativeMarks Decimal  @default(1.00) @map("negative_marks") @db.Decimal(6, 2)
+  sortOrder     Int      @default(0) @map("sort_order")
+
+  mockTest  MockTest       @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
+  subject   Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  responses TestResponse[]
+
+  @@index([mockTestId, sortOrder])
+  @@map("mock_test_sections")
+}
+
+model PracticeSession {
+  id             String                 @id @default(cuid()) @db.VarChar(36)
+  userId         String                 @map("user_id") @db.VarChar(36)
+  topicId        String?                @map("topic_id") @db.VarChar(36)
+  sessionType    PracticeSessionType    @map("session_type")
+  totalQuestions Int                    @default(0) @map("total_questions")
+  correctCount   Int                    @default(0) @map("correct_count")
+  score          Decimal                @default(0.00) @db.Decimal(8, 2)
+  status         SessionExecutionStatus @default(IN_PROGRESS)
+  startedAt      DateTime               @default(now()) @map("started_at")
+  completedAt    DateTime?              @map("completed_at")
+  createdAt      DateTime               @default(now()) @map("created_at")
+  updatedAt      DateTime               @updatedAt @map("updated_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic Topic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
+
+  @@index([userId, sessionType, startedAt])
+  @@index([topicId])
+  @@map("practice_sessions")
+}
+
+model TestAttempt {
+  id                  String            @id @default(cuid()) @db.VarChar(36)
+  userId              String            @map("user_id") @db.VarChar(36)
+  examId              String            @map("exam_id") @db.VarChar(36)
+  mockTestId          String?           @map("mock_test_id") @db.VarChar(36)
+  title               String            @db.VarChar(180)
+  status              TestAttemptStatus @default(IN_PROGRESS)
+  configSnapshotJson  Json?             @map("config_snapshot_json")
+  startedAt           DateTime          @default(now()) @map("started_at")
+  endsAt              DateTime          @map("ends_at")
+  submittedAt         DateTime?         @map("submitted_at")
+  totalScore          Decimal?          @map("total_score") @db.Decimal(8, 2)
+  maxScore            Decimal           @map("max_score") @db.Decimal(8, 2)
+  accuracyPercent     Decimal?          @map("accuracy_percent") @db.Decimal(5, 2)
+  answersSnapshotJson Json?             @map("answers_snapshot_json")
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime          @updatedAt @map("updated_at")
+
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam               Exam                @relation(fields: [examId], references: [id], onDelete: Restrict)
+  mockTest           MockTest?           @relation(fields: [mockTestId], references: [id], onDelete: SetNull)
+  responses          TestResponse[]
+  result             TestResult?
+  incorrectQuestions IncorrectQuestion[]
+
+  @@index([userId, status, startedAt])
+  @@index([examId])
+  @@index([mockTestId])
+  @@map("test_attempts")
+}
+
+model TestResponse {
+  id                 String   @id @default(cuid()) @db.VarChar(36)
+  attemptId          String   @map("attempt_id") @db.VarChar(36)
+  userId             String   @map("user_id") @db.VarChar(36)
+  questionId         String   @map("question_id") @db.VarChar(36)
+  sectionId          String?  @map("section_id") @db.VarChar(36)
+  selectedAnswer     String?  @map("selected_answer") @db.Text
+  isMarkedForReview  Boolean  @default(false) @map("is_marked_for_review")
+  timeSpentSeconds   Int      @default(0) @map("time_spent_seconds")
+  isCorrect          Boolean? @map("is_correct")
+  marksAwarded       Decimal? @map("marks_awarded") @db.Decimal(6, 2)
+  aiEstimatedScore   Decimal? @map("ai_estimated_score") @db.Decimal(6, 2)
+  isAiEstimated      Boolean  @default(false) @map("is_ai_estimated")
+  evaluationNote     String?  @map("evaluation_note") @db.Text
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  attempt  TestAttempt      @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question         @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  section  MockTestSection? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+
+  @@unique([attemptId, questionId])
+  @@index([userId, questionId])
+  @@map("test_responses")
+}
+
+model TestResult {
+  id                       String   @id @default(cuid()) @db.VarChar(36)
+  attemptId                String   @unique @map("attempt_id") @db.VarChar(36)
+  userId                   String   @map("user_id") @db.VarChar(36)
+  totalScore               Decimal  @map("total_score") @db.Decimal(8, 2)
+  maxScore                 Decimal  @map("max_score") @db.Decimal(8, 2)
+  accuracyPercent          Decimal  @map("accuracy_percent") @db.Decimal(5, 2)
+  correctCount             Int      @default(0) @map("correct_count")
+  incorrectCount           Int      @default(0) @map("incorrect_count")
+  unansweredCount          Int      @default(0) @map("unanswered_count")
+  hasAiEstimatedSubjective Boolean  @default(false) @map("has_ai_estimated_subjective")
+  topicBreakdownJson       Json?    @map("topic_breakdown_json")
+  subjectBreakdownJson     Json?    @map("subject_breakdown_json")
+  completedAt              DateTime @default(now()) @map("completed_at")
+
+  attempt TestAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, completedAt])
+  @@map("test_results")
+}
+
+model QuestionCollection {
+  id          String   @id @default(cuid()) @db.VarChar(36)
+  userId      String   @map("user_id") @db.VarChar(36)
+  name        String   @db.VarChar(120)
+  description String?  @db.VarChar(400)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookmarks QuestionBookmark[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("question_collections")
+}
+
+model QuestionBookmark {
+  id           String   @id @default(cuid()) @db.VarChar(36)
+  userId       String   @map("user_id") @db.VarChar(36)
+  questionId   String   @map("question_id") @db.VarChar(36)
+  collectionId String?  @map("collection_id") @db.VarChar(36)
+  personalNote String?  @map("personal_note") @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question            @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  collection QuestionCollection? @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, questionId])
+  @@index([collectionId])
+  @@map("question_bookmarks")
+}
+
+model IncorrectQuestion {
+  id           String              @id @default(cuid()) @db.VarChar(36)
+  userId       String              @map("user_id") @db.VarChar(36)
+  questionId   String              @map("question_id") @db.VarChar(36)
+  attemptId    String?             @map("attempt_id") @db.VarChar(36)
+  dppSetId     String?             @map("dpp_set_id") @db.VarChar(36)
+  sourceType   IncorrectSourceType @default(MOCK_TEST) @map("source_type")
+  timesMissed  Int                 @default(1) @map("times_missed")
+  lastMissedAt DateTime            @default(now()) @map("last_missed_at")
+  mastered     Boolean             @default(false)
+  notes        String?             @db.Text
+  createdAt    DateTime            @default(now()) @map("created_at")
+  updatedAt    DateTime            @updatedAt @map("updated_at")
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  attempt  TestAttempt?      @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+  dppSet   DailyPracticeSet? @relation(fields: [dppSetId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, questionId])
+  @@index([userId, mastered, lastMissedAt])
+  @@map("incorrect_questions")
+}
+
+model Notification {
+  id             String               @id @default(cuid()) @db.VarChar(36)
+  userId         String               @map("user_id") @db.VarChar(36)
+  category       NotificationCategory @default(SYSTEM)
+  title          String               @db.VarChar(160)
+  body           String               @db.VarChar(500)
+  deepLink       String?              @map("deep_link") @db.VarChar(255)
+  metadataJson   Json?                @map("metadata_json")
+  reminderId     String?              @map("reminder_id") @db.VarChar(36)
+  announcementId String?              @map("announcement_id") @db.VarChar(36)
+  isRead         Boolean              @default(false) @map("is_read")
+  readAt         DateTime?            @map("read_at")
+  expiresAt      DateTime?            @map("expires_at")
+  createdAt      DateTime             @default(now()) @map("created_at")
+  updatedAt      DateTime             @updatedAt @map("updated_at")
+
+  user         User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  announcement Announcement?          @relation(fields: [announcementId], references: [id], onDelete: SetNull)
+  deliveries   NotificationDelivery[]
+
+  @@index([userId, isRead, createdAt])
+  @@index([userId, category, createdAt])
+  @@map("notifications")
+}
+
+// ============================================================================
+// 11. NOTIFICATIONS, PUSH, REMINDERS, MOTIVATION, SUPPORT & ADMINISTRATION
+// ============================================================================
+
+model NotificationPreference {
+  id                    String            @id @default(cuid()) @db.VarChar(36)
+  userId                String            @unique @map("user_id") @db.VarChar(36)
+  preferredReminderTime String            @default("08:00") @map("preferred_reminder_time") @db.VarChar(5)
+  timezone              String            @default("Asia/Kolkata") @db.VarChar(64)
+  quietHoursStart       String?           @map("quiet_hours_start") @db.VarChar(5)
+  quietHoursEnd         String?           @map("quiet_hours_end") @db.VarChar(5)
+  emailEnabled          Boolean           @default(true) @map("email_enabled")
+  pushEnabled           Boolean           @default(true) @map("push_enabled")
+  inAppEnabled          Boolean           @default(true) @map("in_app_enabled")
+  weeklyReportEnabled   Boolean           @default(true) @map("weekly_report_enabled")
+  reminderFrequency     ReminderFrequency @default(DAILY) @map("reminder_frequency")
+  enabledCategoriesJson Json              @map("enabled_categories_json")
+  createdAt             DateTime          @default(now()) @map("created_at")
+  updatedAt             DateTime          @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
+}
+
+model NotificationDevice {
+  id            String         @id @default(cuid()) @db.VarChar(36)
+  userId        String         @map("user_id") @db.VarChar(36)
+  platform      DevicePlatform @default(ANDROID)
+  deviceToken   String         @map("device_token") @db.VarChar(512)
+  deviceName    String?        @map("device_name") @db.VarChar(120)
+  appVersion    String?        @map("app_version") @db.VarChar(40)
+  isActive      Boolean        @default(true) @map("is_active")
+  lastSeenAt    DateTime       @default(now()) @map("last_seen_at")
+  invalidatedAt DateTime?      @map("invalidated_at")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, deviceToken])
+  @@index([userId, isActive])
+  @@map("notification_devices")
+}
+
+model NotificationDelivery {
+  id                String          @id @default(cuid()) @db.VarChar(36)
+  notificationId    String?         @map("notification_id") @db.VarChar(36)
+  userId            String          @map("user_id") @db.VarChar(36)
+  channel           DeliveryChannel
+  templateKey       String?         @map("template_key") @db.VarChar(80)
+  recipient         String?         @db.VarChar(255)
+  status            DeliveryStatus  @default(PENDING)
+  providerName      String?         @map("provider_name") @db.VarChar(80)
+  providerMessageId String?         @map("provider_message_id") @db.VarChar(180)
+  attempts          Int             @default(0)
+  maxAttempts       Int             @default(3) @map("max_attempts")
+  lastError         String?         @map("last_error") @db.VarChar(500)
+  nextRetryAt       DateTime?       @map("next_retry_at")
+  sentAt            DateTime?       @map("sent_at")
+  dedupeKey         String?         @unique @map("dedupe_key") @db.VarChar(180)
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+
+  notification Notification? @relation(fields: [notificationId], references: [id], onDelete: SetNull)
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextRetryAt])
+  @@index([userId, channel, createdAt])
+  @@map("notification_deliveries")
+}
+
+model Reminder {
+  id                    String             @id @default(cuid()) @db.VarChar(36)
+  userId                String             @map("user_id") @db.VarChar(36)
+  sourceStudyReminderId String?            @map("source_study_reminder_id") @db.VarChar(36)
+  reminderType          ReminderSourceType @default(CUSTOM) @map("reminder_type")
+  title                 String             @db.VarChar(160)
+  message               String             @db.VarChar(500)
+  scheduledTime         String             @default("08:00") @map("scheduled_time") @db.VarChar(5)
+  nextTriggerAt         DateTime           @map("next_trigger_at")
+  timezone              String             @default("Asia/Kolkata") @db.VarChar(64)
+  frequency             ReminderFrequency  @default(DAILY)
+  isEnabled             Boolean            @default(true) @map("is_enabled")
+  respectQuietHours     Boolean            @default(true) @map("respect_quiet_hours")
+  lastTriggeredAt       DateTime?          @map("last_triggered_at")
+  dedupeWindowKey       String?            @map("dedupe_window_key") @db.VarChar(120)
+  lastDeliveryStatus    DeliveryStatus?    @map("last_delivery_status")
+  createdAt             DateTime           @default(now()) @map("created_at")
+  updatedAt             DateTime           @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isEnabled, nextTriggerAt])
+  @@map("reminders")
+}
+
+model Achievement {
+  id            String                   @id @default(cuid()) @db.VarChar(36)
+  code          String                   @unique @db.VarChar(64)
+  title         String                   @db.VarChar(160)
+  description   String                   @db.VarChar(400)
+  category      String                   @db.VarChar(64)
+  points        Int                      @default(25)
+  conditionType AchievementConditionType @map("condition_type")
+  threshold     Int                      @default(1)
+  sortOrder     Int                      @default(0) @map("sort_order")
+  createdAt     DateTime                 @default(now()) @map("created_at")
+
+  userAchievements UserAchievement[]
+
+  @@map("achievements")
+}
+
+model UserAchievement {
+  id            String   @id @default(cuid()) @db.VarChar(36)
+  userId        String   @map("user_id") @db.VarChar(36)
+  achievementId String   @map("achievement_id") @db.VarChar(36)
+  evidenceJson  Json?    @map("evidence_json")
+  earnedAt      DateTime @default(now()) @map("earned_at")
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementId])
+  @@index([userId, earnedAt])
+  @@map("user_achievements")
+}
+
+model StudentStreak {
+  id                  String   @id @default(cuid()) @db.VarChar(36)
+  userId              String   @unique @map("user_id") @db.VarChar(36)
+  currentStreak       Int      @default(0) @map("current_streak")
+  longestStreak       Int      @default(0) @map("longest_streak")
+  timezone            String   @default("Asia/Kolkata") @db.VarChar(64)
+  lastActivityDateKey String?  @map("last_activity_date_key") @db.VarChar(10)
+  totalActiveDays     Int      @default(0) @map("total_active_days")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("student_streaks")
+}
+
+model StudentPoints {
+  id            String    @id @default(cuid()) @db.VarChar(36)
+  userId        String    @unique @map("user_id") @db.VarChar(36)
+  totalPoints   Int       @default(0) @map("total_points")
+  weeklyPoints  Int       @default(0) @map("weekly_points")
+  monthlyPoints Int       @default(0) @map("monthly_points")
+  level         Int       @default(1)
+  lastAwardedAt DateTime? @map("last_awarded_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("student_points")
+}
+
+model Announcement {
+  id             String               @id @default(cuid()) @db.VarChar(36)
+  createdById    String               @map("created_by_id") @db.VarChar(36)
+  title          String               @db.VarChar(180)
+  body           String               @db.Text
+  targetAudience AnnouncementAudience @default(ALL) @map("target_audience")
+  targetCategory LearnerCategory?     @map("target_category")
+  priority       AnnouncementPriority @default(NORMAL)
+  deepLink       String?              @map("deep_link") @db.VarChar(255)
+  isPublished    Boolean              @default(false) @map("is_published")
+  publishedAt    DateTime?            @map("published_at")
+  expiresAt      DateTime?            @map("expires_at")
+  createdAt      DateTime             @default(now()) @map("created_at")
+  updatedAt      DateTime             @updatedAt @map("updated_at")
+
+  createdBy     User           @relation("AnnouncementAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  notifications Notification[]
+
+  @@index([isPublished, publishedAt])
+  @@map("announcements")
+}
+
+model SupportTicket {
+  id                String              @id @default(cuid()) @db.VarChar(36)
+  ticketNumber      String              @unique @map("ticket_number") @db.VarChar(32)
+  userId            String              @map("user_id") @db.VarChar(36)
+  category          SupportCategory     @default(TECHNICAL)
+  subject           String              @db.VarChar(180)
+  description       String              @db.Text
+  attachmentUrl     String?             @map("attachment_url") @db.VarChar(500)
+  relatedQuestionId String?             @map("related_question_id") @db.VarChar(36)
+  status            SupportTicketStatus @default(OPEN)
+  assignedAdminId   String?             @map("assigned_admin_id") @db.VarChar(36)
+  resolvedAt        DateTime?           @map("resolved_at")
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+
+  student       User              @relation("TicketStudent", fields: [userId], references: [id], onDelete: Cascade)
+  assignedAdmin User?             @relation("TicketAssignee", fields: [assignedAdminId], references: [id], onDelete: SetNull)
+  responses     SupportResponse[]
+
+  @@index([userId, status, createdAt])
+  @@index([status, createdAt])
+  @@map("support_tickets")
+}
+
+model SupportResponse {
+  id             String   @id @default(cuid()) @db.VarChar(36)
+  ticketId       String   @map("ticket_id") @db.VarChar(36)
+  authorId       String   @map("author_id") @db.VarChar(36)
+  authorRole     RoleCode @map("author_role")
+  message        String   @db.Text
+  isInternalNote Boolean  @default(false) @map("is_internal_note")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("support_responses")
+}
+
+model AdminActivityLog {
+  id          String   @id @default(cuid()) @db.VarChar(36)
+  adminId     String   @map("admin_id") @db.VarChar(36)
+  action      String   @db.VarChar(100)
+  targetType  String   @map("target_type") @db.VarChar(64)
+  targetId    String?  @map("target_id") @db.VarChar(64)
+  summary     String   @db.VarChar(300)
+  detailsJson Json?    @map("details_json")
+  ipAddress   String?  @map("ip_address") @db.VarChar(45)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  admin User @relation("AdminActor", fields: [adminId], references: [id], onDelete: Restrict)
+
+  @@index([adminId, createdAt])
+  @@index([action, createdAt])
+  @@map("admin_activity_logs")
+}
+
+// ============================================================================
+// EXTERNAL LEARNING INTEGRATIONS & PAID PHYSICS WALLAH (PW) BATCHES
+// ============================================================================
+
+model ExternalLearningPlatform {
+  id                   String   @id @default(cuid()) @db.VarChar(36)
+  code                 String   @unique @db.VarChar(48)
+  name                 String   @db.VarChar(120)
+  officialDomainsJson  Json     @map("official_domains_json")
+  apiIntegrationStatus String   @default("DISABLED_UNOFFICIAL") @map("api_integration_status") @db.VarChar(40)
+  officialApiAvailable Boolean  @default(false) @map("official_api_available")
+  directSyncEnabled    Boolean  @default(false) @map("direct_sync_enabled")
+  documentationUrl     String?  @map("documentation_url") @db.VarChar(500)
+  statusNote           String?  @map("status_note") @db.VarChar(500)
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  courses          ExternalCourse[]
+  connectedBatches ConnectedBatch[]
+
+  @@map("external_learning_platforms")
+}
+
+model ExternalCourse {
+  id           String   @id @default(cuid()) @db.VarChar(36)
+  userId       String   @map("user_id") @db.VarChar(36)
+  platformId   String   @map("platform_id") @db.VarChar(36)
+  courseName   String   @map("course_name") @db.VarChar(200)
+  examCategory String   @default("NEET") @map("exam_category") @db.VarChar(60)
+  sourceUrl    String?  @map("source_url") @db.VarChar(1000)
+  description  String?  @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user     User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform ExternalLearningPlatform @relation(fields: [platformId], references: [id], onDelete: Cascade)
+  batches  ConnectedBatch[]
+
+  @@index([userId, platformId])
+  @@map("external_courses")
+}
+
+model ConnectedBatch {
+  id           String    @id @default(cuid()) @db.VarChar(36)
+  userId       String    @map("user_id") @db.VarChar(36)
+  platformId   String    @map("platform_id") @db.VarChar(36)
+  courseId     String?   @map("course_id") @db.VarChar(36)
+  batchName    String    @map("batch_name") @db.VarChar(200)
+  batchUrl     String    @map("batch_url") @db.VarChar(1000)
+  examCategory String    @default("NEET") @map("exam_category") @db.VarChar(60)
+  startDate    DateTime? @map("start_date")
+  endDate      DateTime? @map("end_date")
+  status       String    @default("CONNECTED") @db.VarChar(24)
+  notes        String?   @db.Text
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  user              User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platform          ExternalLearningPlatform   @relation(fields: [platformId], references: [id], onDelete: Restrict)
+  course            ExternalCourse?            @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  subjects          BatchSubject[]
+  chapters          BatchChapter[]
+  lectureLinks      BatchLectureLink[]
+  progressRecords   BatchStudyProgress[]
+  importedMaterials ImportedLearningMaterial[]
+
+  @@index([userId, status, createdAt])
+  @@index([platformId])
+  @@map("connected_batches")
+}
+
+model BatchSubject {
+  id          String   @id @default(cuid()) @db.VarChar(36)
+  batchId     String   @map("batch_id") @db.VarChar(36)
+  userId      String   @map("user_id") @db.VarChar(36)
+  name        String   @db.VarChar(120)
+  teacherName String?  @map("teacher_name") @db.VarChar(120)
+  colorHex    String?  @map("color_hex") @db.VarChar(16)
+  orderIndex  Int      @default(0) @map("order_index")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  batch             ConnectedBatch             @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  user              User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapters          BatchChapter[]
+  lectureLinks      BatchLectureLink[]
+  progressRecords   BatchStudyProgress[]
+  importedMaterials ImportedLearningMaterial[]
+
+  @@index([batchId, orderIndex])
+  @@index([userId, batchId])
+  @@map("batch_subjects")
+}
+
+model BatchChapter {
+  id          String   @id @default(cuid()) @db.VarChar(36)
+  batchId     String   @map("batch_id") @db.VarChar(36)
+  subjectId   String   @map("subject_id") @db.VarChar(36)
+  userId      String   @map("user_id") @db.VarChar(36)
+  title       String   @db.VarChar(200)
+  orderIndex  Int      @default(0) @map("order_index")
+  notes       String?  @db.Text
+  isCompleted Boolean  @default(false) @map("is_completed")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  batch             ConnectedBatch             @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  subject           BatchSubject               @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  user              User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lectureLinks      BatchLectureLink[]
+  progressRecords   BatchStudyProgress[]
+  importedMaterials ImportedLearningMaterial[]
+
+  @@index([subjectId, orderIndex])
+  @@index([userId, batchId])
+  @@map("batch_chapters")
+}
+
+model BatchLectureLink {
+  id                  String   @id @default(cuid()) @db.VarChar(36)
+  batchId             String   @map("batch_id") @db.VarChar(36)
+  subjectId           String?  @map("subject_id") @db.VarChar(36)
+  chapterId           String?  @map("chapter_id") @db.VarChar(36)
+  resourceId          String?  @map("resource_id") @db.VarChar(36)
+  userId              String   @map("user_id") @db.VarChar(36)
+  itemType            String   @default("LECTURE") @map("item_type") @db.VarChar(24)
+  title               String   @db.VarChar(200)
+  teacherName         String?  @map("teacher_name") @db.VarChar(120)
+  externalUrl         String   @map("external_url") @db.VarChar(1000)
+  notes               String?  @db.Text
+  isCompleted         Boolean  @default(false) @map("is_completed")
+  durationMinutes     Int?     @map("duration_minutes")
+  lastPositionSeconds Int      @default(0) @map("last_position_seconds")
+  watchedSeconds      Int      @default(0) @map("watched_seconds")
+  questionsAttempted  Int      @default(0) @map("questions_attempted")
+  progressMode        String   @default("ESTIMATED") @map("progress_mode") @db.VarChar(20)
+  orderIndex          Int      @default(0) @map("order_index")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  batch    ConnectedBatch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  subject  BatchSubject?     @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  chapter  BatchChapter?     @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  resource LearningResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([batchId, itemType])
+  @@index([userId, batchId])
+  @@index([resourceId])
+  @@map("batch_lecture_links")
+}
+
+model BatchStudyProgress {
+  id                 String    @id @default(cuid()) @db.VarChar(36)
+  batchId            String    @map("batch_id") @db.VarChar(36)
+  subjectId          String?   @map("subject_id") @db.VarChar(36)
+  chapterId          String?   @map("chapter_id") @db.VarChar(36)
+  userId             String    @map("user_id") @db.VarChar(36)
+  completedLectures  Int       @default(0) @map("completed_lectures")
+  totalLectures      Int       @default(0) @map("total_lectures")
+  completedDpps      Int       @default(0) @map("completed_dpps")
+  totalDpps          Int       @default(0) @map("total_dpps")
+  completedTests     Int       @default(0) @map("completed_tests")
+  totalTests         Int       @default(0) @map("total_tests")
+  studyMinutes       Int       @default(0) @map("study_minutes")
+  personalNotesCount Int       @default(0) @map("personal_notes_count")
+  lastStudiedAt      DateTime? @map("last_studied_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  batch   ConnectedBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  subject BatchSubject?  @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  chapter BatchChapter?  @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, batchId])
+  @@index([batchId])
+  @@map("batch_study_progress")
+}
+
+model ImportedLearningMaterial {
+  id               String   @id @default(cuid()) @db.VarChar(36)
+  batchId          String   @map("batch_id") @db.VarChar(36)
+  subjectId        String?  @map("subject_id") @db.VarChar(36)
+  chapterId        String?  @map("chapter_id") @db.VarChar(36)
+  resourceId       String   @map("resource_id") @db.VarChar(36)
+  userId           String   @map("user_id") @db.VarChar(36)
+  materialCategory String   @default("PW_PDF_NOTES") @map("material_category") @db.VarChar(40)
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  batch    ConnectedBatch   @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  subject  BatchSubject?    @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  chapter  BatchChapter?    @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  resource LearningResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, resourceId])
+  @@index([userId, batchId])
+  @@index([resourceId])
+  @@map("imported_learning_materials")
+}
+
+model StudyLectureCompletion {
+  id          String   @id @default(cuid()) @db.VarChar(36)
+  userId      String   @map("user_id") @db.VarChar(36)
+  resourceId  String?  @map("resource_id") @db.VarChar(36)
+  title       String   @db.VarChar(200)
+  subjectName String   @default("General") @map("subject_name") @db.VarChar(120)
+  topicTitle  String   @map("topic_title") @db.VarChar(200)
+  sourceUrl   String?  @map("source_url") @db.VarChar(1000)
+  minutes     Int      @default(45)
+  completedAt DateTime @default(now()) @map("completed_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, completedAt])
+  @@map("study_lecture_completions")
+}
+
+model StudyMistakeNote {
+  id            String   @id @default(cuid()) @db.VarChar(36)
+  userId        String   @map("user_id") @db.VarChar(36)
+  topicTitle    String   @map("topic_title") @db.VarChar(200)
+  subjectName   String   @default("General") @map("subject_name") @db.VarChar(120)
+  prompt        String   @db.Text
+  yourAnswer    String   @map("your_answer") @db.VarChar(500)
+  correctAnswer String   @map("correct_answer") @db.VarChar(500)
+  explanation   String?  @db.Text
+  reviewed      Boolean  @default(false)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, reviewed, createdAt])
+  @@map("study_mistake_notes")
+}
+
+model StudyWeeklyTestRecord {
+  id              String   @id @default(cuid()) @db.VarChar(36)
+  userId          String   @map("user_id") @db.VarChar(36)
+  title           String   @db.VarChar(220)
+  weekStartDate   String   @map("week_start_date") @db.VarChar(10)
+  topicsTestedJson Json    @map("topics_tested_json")
+  weakTopicsJson  Json     @map("weak_topics_json")
+  totalQuestions  Int      @map("total_questions")
+  correctCount    Int      @map("correct_count")
+  accuracyPercent Int      @map("accuracy_percent")
+  takenAt         DateTime @default(now()) @map("taken_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, takenAt])
+  @@map("study_weekly_test_records")
+}
+
+model DocumentExportHistory {
+  id              String   @id @default(cuid()) @db.VarChar(36)
+  userId          String   @map("user_id") @db.VarChar(36)
+  sourceId        String?  @map("source_id") @db.VarChar(64)
+  exportType      String   @map("export_type") @db.VarChar(60)
+  format          String   @db.VarChar(16)
+  title           String   @db.VarChar(220)
+  chapterTitle    String?  @map("chapter_title") @db.VarChar(180)
+  subjectName     String?  @map("subject_name") @db.VarChar(120)
+  layoutMode      String   @default("DETAILED") @map("layout_mode") @db.VarChar(20)
+  pageOrientation String   @default("PORTRAIT") @map("page_orientation") @db.VarChar(20)
+  fileSizeBytes   Int      @default(0) @map("file_size_bytes")
+  configJson      Json     @map("config_json")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("document_export_history")
+}
+
+model LectureStudySession {
+  id                    String    @id @default(cuid()) @db.VarChar(36)
+  userId                String    @map("user_id") @db.VarChar(36)
+  resourceId            String    @map("resource_id") @db.VarChar(36)
+  lectureTitle          String    @map("lecture_title") @db.VarChar(200)
+  totalDurationSeconds  Int       @default(0) @map("total_duration_seconds")
+  startPositionSeconds  Int       @default(0) @map("start_position_seconds")
+  lastPositionSeconds   Int       @default(0) @map("last_position_seconds")
+  selectedTimerSeconds  Int       @default(0) @map("selected_timer_seconds")
+  remainingTimerSeconds Int       @default(0) @map("remaining_timer_seconds")
+  actualStudySeconds    Int       @default(0) @map("actual_study_seconds")
+  status                String    @default("RUNNING") @db.VarChar(20)
+  lectureCompleted      Boolean   @default(false) @map("lecture_completed")
+  startedAt             DateTime  @default(now()) @map("started_at")
+  endedAt               DateTime? @map("ended_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource LearningResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@index([userId, resourceId, updatedAt])
+  @@index([userId, startedAt])
+  @@map("lecture_study_sessions")
+}
+
+model DailyMotivationalQuote {
+  id             String   @id @default(cuid()) @db.VarChar(36)
+  userId         String   @map("user_id") @db.VarChar(36)
+  dateKey        String   @map("date_key") @db.VarChar(10)
+  quoteEn        String   @map("quote_en") @db.Text
+  quoteHi        String   @map("quote_hi") @db.Text
+  authorOrSource String   @map("author_or_source") @db.VarChar(140)
+  isSaved        Boolean  @default(false) @map("is_saved")
+  isAiGenerated  Boolean  @default(false) @map("is_ai_generated")
+  providerUsed   String?  @map("provider_used") @db.VarChar(24)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dateKey, createdAt])
+  @@index([userId, isSaved, createdAt])
+  @@map("daily_motivational_quotes")
+}
+
+model AiDoubtCache {
+  id                 String   @id @default(cuid()) @db.VarChar(36)
+  cacheKey           String   @unique @map("cache_key") @db.VarChar(64)
+  normalizedQuestion String   @map("normalized_question") @db.Text
+  subjectTag         String?  @map("subject_tag") @db.VarChar(48)
+  questionTypeTag    String?  @map("question_type_tag") @db.VarChar(48)
+  language           String   @default("English") @db.VarChar(40)
+  responseContent    String   @map("response_content") @db.LongText
+  citationsJson      Json?    @map("citations_json")
+  sourceProvider     String   @default("gemini") @map("source_provider") @db.VarChar(24)
+  modelUsed          String   @map("model_used") @db.VarChar(80)
+  isUncertain        Boolean  @default(false) @map("is_uncertain")
+  hitCount           Int      @default(0) @map("hit_count")
+  lastHitAt          DateTime @default(now()) @map("last_hit_at")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@index([subjectTag, language])
+  @@index([lastHitAt])
+  @@map("ai_doubt_cache")
+}
+
+model LectureTranscriptCache {
+  id                        String   @id @default(cuid()) @db.VarChar(36)
+  cacheKey                  String   @unique @map("cache_key") @db.VarChar(64)
+  sourceKind                String   @map("source_kind") @db.VarChar(32)
+  normalizedSource          String   @map("normalized_source") @db.VarChar(500)
+  language                  String   @default("auto") @db.VarChar(24)
+  sttProvider               String?  @map("stt_provider") @db.VarChar(32)
+  durationSeconds           Int?     @map("duration_seconds")
+  transcriptText            String   @map("transcript_text") @db.LongText
+  segmentsJson              Json     @map("segments_json")
+  uncertainTermsJson        Json?    @map("uncertain_terms_json")
+  transcriptionWarningsJson Json?    @map("transcription_warnings_json")
+  wordCount                 Int      @default(0) @map("word_count")
+  hitCount                  Int      @default(0) @map("hit_count")
+  lastHitAt                 DateTime @default(now()) @map("last_hit_at")
+  createdAt                 DateTime @default(now()) @map("created_at")
+  updatedAt                 DateTime @updatedAt @map("updated_at")
+
+  @@index([normalizedSource(length: 191), language])
+  @@index([lastHitAt])
+  @@map("lecture_transcript_cache")
+}
+
+model LectureStudyPackCache {
+  id             String   @id @default(cuid()) @db.VarChar(36)
+  cacheKey       String   @unique @map("cache_key") @db.VarChar(64)
+  transcriptHash String   @map("transcript_hash") @db.VarChar(64)
+  outputKey      String   @map("output_key") @db.VarChar(40)
+  noteFormat     String?  @map("note_format") @db.VarChar(40)
+  language       String   @default("English") @db.VarChar(40)
+  modelUsed      String   @map("model_used") @db.VarChar(80)
+  payloadJson    Json     @map("payload_json")
+  hitCount       Int      @default(0) @map("hit_count")
+  lastHitAt      DateTime @default(now()) @map("last_hit_at")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@index([transcriptHash, outputKey])
+  @@index([lastHitAt])
+  @@map("lecture_study_pack_cache")
+}
+
+model AISystemConfig {
+  id                      String   @id @default("global") @db.VarChar(32)
+  defaultProvider         String   @default("gemini") @map("default_provider") @db.VarChar(24)
+  geminiEnabled           Boolean  @default(true) @map("gemini_enabled")
+  groqEnabled             Boolean  @default(true) @map("groq_enabled")
+  openrouterEnabled       Boolean  @default(true) @map("openrouter_enabled")
+  geminiDefaultModel      String?  @map("gemini_default_model") @db.VarChar(80)
+  geminiReasoningModel    String?  @map("gemini_reasoning_model") @db.VarChar(80)
+  groqDefaultModel        String?  @map("groq_default_model") @db.VarChar(80)
+  groqReasoningModel      String?  @map("groq_reasoning_model") @db.VarChar(80)
+  openrouterDefaultModel  String?  @map("openrouter_default_model") @db.VarChar(80)
+  openrouterReasoningModel String? @map("openrouter_reasoning_model") @db.VarChar(80)
+  allowPaidModels         Boolean  @default(false) @map("allow_paid_models")
+  dailyUserRequestLimit   Int      @default(100) @map("daily_user_request_limit")
+  globalDailyRequestLimit Int      @default(2000) @map("global_daily_request_limit")
+  dailyBudgetUsd          Decimal  @default(2.0000) @map("daily_budget_usd") @db.Decimal(10, 4)
+  monthlyBudgetUsd        Decimal  @default(25.0000) @map("monthly_budget_usd") @db.Decimal(10, 4)
+  updatedByUserId         String?  @map("updated_by_user_id") @db.VarChar(36)
+  createdAt               DateTime @default(now()) @map("created_at")
+  updatedAt               DateTime @updatedAt @map("updated_at")
+
+  @@map("ai_system_configs")
+}

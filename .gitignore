@@ -1,0 +1,95 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables (never commit real secrets)
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Service-account JSONs, Firebase configs, keys & certificates
+google-services.json
+**/google-services.json
+GoogleService-Info.plist
+**/GoogleService-Info.plist
+*service-account*.json
+*service_account*.json
+*firebase-adminsdk*.json
+gcp-key*.json
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
+id_rsa*
+id_ed25519*
+.npmrc
+.pypirc
+.netrc
+
+# Build outputs
+dist/
+build/
+out/
+.expo/
+.expo-shared/
+.turbo/
+.vercel/
+web-build/
+android/app/build/
+ios/build/
+*.tsbuildinfo
+
+# Prisma & Database dumps / backups (keep prisma/migrations/*.sql tracked)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.backup
+*.sql.gz
+*.sql.zip
+backups/
+dumps/
+!apps/server/prisma/migrations/**/*.sql
+
+# Logs & Debug
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing & Coverage
+coverage/
+playwright-report/
+blob-report/
+test-results/
+playwright/.cache/
+.nyc_output/
+
+# Uploads / Temp runtime artifacts
+uploads/
+tmp/
+temp/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo

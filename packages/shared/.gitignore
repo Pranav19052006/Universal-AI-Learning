@@ -1,0 +1,7 @@
+# Shared package build artifacts & env
+.env
+.env.*
+!.env.example
+dist/
+build/
+*.tsbuildinfo

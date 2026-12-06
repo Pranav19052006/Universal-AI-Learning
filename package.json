@@ -1,0 +1,37 @@
+{
+  "name": "universal-ai-learning",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UNIVERSAL AI LEARNING (Powered by VIDYA × VIGYAN) — Cross-platform AI-powered learning and examination preparation ecosystem.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build:shared && npm run build:server && npm run build:web",
+    "build:shared": "npm --workspace=@universal-ai-learning/shared run build",
+    "dev:server": "npm --workspace=@universal-ai-learning/server run dev",
+    "build:server": "npm --workspace=@universal-ai-learning/server run build",
+    "dev:web": "npm --workspace=@universal-ai-learning/web run dev",
+    "build:web": "npm --workspace=@universal-ai-learning/web run build",
+    "dev:mobile": "npm --workspace=@universal-ai-learning/mobile run start",
+    "typecheck": "npm --workspace=@universal-ai-learning/shared run typecheck && npm --workspace=@universal-ai-learning/server run typecheck && npm --workspace=@universal-ai-learning/web run typecheck && npm --workspace=@universal-ai-learning/mobile run typecheck",
+    "test": "npm run test:server && npm run test:mobile",
+    "test:server": "npm --workspace=@universal-ai-learning/server run test",
+    "test:mobile": "npm --workspace=@universal-ai-learning/mobile run test",
+    "test:e2e": "playwright test",
+    "prisma:validate": "npm --workspace=@universal-ai-learning/server run prisma:validate",
+    "prisma:generate": "npm --workspace=@universal-ai-learning/server run prisma:generate",
+    "prisma:migrate:dev": "npm --workspace=@universal-ai-learning/server run prisma:migrate:dev",
+    "prisma:migrate:deploy": "npm --workspace=@universal-ai-learning/server run prisma:migrate:deploy",
+    "prisma:seed": "npm --workspace=@universal-ai-learning/server run prisma:seed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
